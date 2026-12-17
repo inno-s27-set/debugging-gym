@@ -1,0 +1,133 @@
+# Debugging Gym
+
+Start with the [project context](context.md) for the teaching goals and the [constraints register](constraints/README.md) for the limits that shape the design.
+
+The Gym is an educational product. Every SET student runs the application on their own course VM.
+Students should be able to inspect and troubleshoot its services using tools they can reuse in SWP.
+Course maintainers use Nix to supply the environment. [QR-003](quality-requirements/qr/QR-003.md) describes how to check classroom readiness.
+
+## Independent educational instances
+
+Each SET student operates a complete Gym instance and can try all three roles on the same VM.
+Throughout these requirements, “administrator”, “teacher” and “student” describe roles within that instance.
+For example, one learner can create a teacher account through the CLI, publish and assign an exercise as the teacher, submit a repair through a student account and review the result as the teacher.
+
+The server and verification worker run on that VM. Accounts, groups, assignments, attempts and reports belong to the instance.
+The workflow requires no shared Gym server or instructor access to student VMs. SET assessment happens separately.
+The VM owner can inspect files and change local records. Hidden tests are withheld from the student role through the application, but the VM owner can inspect them.
+
+The application starts empty by default. The first deployment of each lab loads its required records in one database transaction. After rollback, rerunning `./lab deploy` retries initialization. Redeploying preserves student work. Learners can [load sample data with one optional command](functional-requirements/fr/FR-020.md) or configure the instance themselves.
+
+## Assignment workflow
+Each assignment targets one group and uses one immutable revision of a Python exercise. Teachers can reuse the revision in separate assignments for other groups. A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
+[Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
+Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
+Before publication, the server checks the standard-library restriction and runtime availability and runs both test suites twice on the starter and twice on the reference solution in the offline verification environment. Both starter runs must reproduce the declared failures, including at least one visible failure. Both reference runs must pass.
+If preparation or validation fails, publication stops and VS Code explains the failure. The teacher can retry from the local project.
+Only teachers can publish revisions. Students access published exercises only through assignments to their groups.
+
+This is a product draft for review. No behavior has been verified in an implementation.
+Active records are in scope even when details are still proposed. Inactive records appear separately in each index.
+Identifiers are local to this repository. Links labelled “team” point to the original project.
+
+## Record indexes
+
+- [Functional requirements](functional-requirements/README.md)
+- [Quality requirements](quality-requirements/README.md)
+- [Architecture](architecture/README.md)
+- [Constraints](constraints/README.md)
+
+## Review questions
+
+| Record | Review question |
+| --- | --- |
+| [FR-001 · Reproduce a defect](functional-requirements/fr/FR-001.md) | Can the learner see which result was wrong and repeat the failure? |
+| [FR-002 · Check a repair](functional-requirements/fr/FR-002.md) | Can the learner distinguish a passing check from a broken test run? |
+| [FR-003 · Verify a submission](functional-requirements/fr/FR-003.md) | Can the student track a queued attempt and distinguish test failures from service errors? |
+| [FR-004 · Open an assignment in VS Code](functional-requirements/fr/FR-004.md) | Where do the files go, and what happens to saved edits? |
+| [FR-005 · Submit saved files](functional-requirements/fr/FR-005.md) | Which version is checked when saved edits differ from Git history? |
+| [FR-006 · Author an exercise in VS Code](functional-requirements/fr/FR-006.md) | Can a teacher validate and publish an exercise from the editor? |
+| [FR-007 · Keep assignments on the published revision](functional-requirements/fr/FR-007.md) | What happens to existing work when a teacher publishes an update? |
+| [FR-008 · Restrict exercise access to assignments](functional-requirements/fr/FR-008.md) | Does publication alone give students access? |
+| [FR-009 · Keep attempts tied to assignments](functional-requirements/fr/FR-009.md) | What happens when two assignments use the same revision? |
+| [FR-010 · Create and validate exercises locally](functional-requirements/fr/FR-010.md) | Can students create their own exercises without a Gym account or AI provider? |
+| [FR-011 · Prepare a multi-file Python exercise](functional-requirements/fr/FR-011.md) | How do the editor and worker run exercises without package downloads? |
+| [FR-012 · Limit solution uploads](functional-requirements/fr/FR-012.md) | What happens when one file or the entire solution exceeds a limit? |
+| [FR-013 · Allow repeated submissions](functional-requirements/fr/FR-013.md) | When can a student submit again? |
+| [FR-014 · Make deadlines optional and accept late submissions](functional-requirements/fr/FR-014.md) | Which timestamp determines whether an attempt is late? |
+| [FR-015 · Review and export results](functional-requirements/fr/FR-015.md) | Which local attempts can the assigning teacher review and export? |
+| [FR-016 · Register and join a group](functional-requirements/fr/FR-016.md) | How does a teacher enroll a class without email? |
+| [FR-017 · Administer accounts through the CLI](functional-requirements/fr/FR-017.md) | Which account operations require an administrator? |
+| [FR-018 · Sign in to VS Code through the browser](functional-requirements/fr/FR-018.md) | How do students and teachers authorize the extension and end its access? |
+| [FR-019 · Create an assignment for one group](functional-requirements/fr/FR-019.md) | Can two groups use the same revision with separate deadlines and results? |
+| [FR-020 · Initialize lab data and offer optional examples](functional-requirements/fr/FR-020.md) | How can a learner try the workflow without manual setup? |
+| [QR-001 · Exercise correctness](quality-requirements/qr/QR-001.md) | How does an author know that a supplied exercise works? |
+| [QR-002 · Verify submissions without network access](quality-requirements/qr/QR-002.md) | Can both suites run with the shared runtime while external connections are blocked? |
+| [QR-003 · Run the Gym on every student VM](quality-requirements/qr/QR-003.md) | Can the whole class start and inspect individual instances within the available VM resources? |
+| [ADR-001 · Dependency direction](architecture/adr/ADR-001.md) | Which rules can we test without starting the application? |
+| [ADR-002 · Shared Python runtime](architecture/adr/ADR-002.md) | How could the verification VM carry its runtime for offline startup? |
+| [ADR-003 · Bundle Gym service images](architecture/adr/ADR-003.md) | How can students use Compose without Nix commands or registry access in class? |
+| [ADR-004 · Store verification jobs in PostgreSQL](architecture/adr/ADR-004.md) | How can students inspect pending jobs and recover them after restart? |
+| [ADR-005 · Run tests with the solution](architecture/adr/ADR-005.md) | How can the worker report failures without forwarding arbitrary text from submitted code? |
+
+## Example used in the criteria
+
+The function `count_students(submissions)` receives a list of student IDs, one per submission.
+It should count each distinct ID once. The starter returns the number of submissions.
+
+| Test | Input | Expected | Starter |
+| --- | --- | --- | --- |
+| `test_repeat` | `["Ana", "Ana", "Ben"]` | 2 | 3 |
+| `test_distinct` | `["Ana", "Ben"]` | 2 | 2 |
+| `test_empty` | `[]` | 0 | 0 |
+
+These three tests are visible. A fourth test, hidden from students, uses `["Ana", "Ben", "Ana"]` and expects 2.
+It catches repairs that collapse only adjacent duplicates.
+
+A repair that always subtracts one passes the reported example and fails both other cases.
+This example is illustrative. The contract applies to every exercise.
+
+## Submission verification
+
+Every server-verified attempt belongs to one assignment. Students can review their own attempts for each assignment.
+Students can submit again to the same assignment once verification finishes and at least 10 seconds have elapsed since the server accepted their previous submission. They can still submit to other assignments, even those using the same revision.
+Teachers can omit the deadline. The server records every acceptance time and labels attempts as on time or late only when a deadline exists. Late submissions are accepted.
+Teachers review assignment attempts and export results as CSV. Grading takes place outside the Gym.
+Each VM queues accepted submissions in PostgreSQL alongside the attempts. Each VM runs one server-side check at a time across submissions, retries and [publication validation](functional-requirements/fr/FR-006.md#ac-17). Initial submission checks and publication requests start in [queue arrival order](functional-requirements/fr/FR-003.md#ac-34). Once [publication validation starts](functional-requirements/fr/FR-006.md#ac-18), other checks wait until all four runs finish or validation fails. Local validation in VS Code is independent. Each check runs in a fresh container without network access, using the shared runtime recorded at publication.
+The Gym ignores duplicate job deliveries during verification and after a result is saved.
+A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. The retry runs before other waiting submissions. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
+Visible and hidden tests share a 10-second limit starting when test execution begins. A run that exceeds it receives a final `Timed out` result with no automatic retry.
+Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-006.md#ac-15).
+A [confirmed memory-limit termination](functional-requirements/fr/FR-003.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
+If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-003.md#ac-27), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
+The student can leave the page and return to see the result.
+Students checking an assigned repair locally run only the visible tests. The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal. The worker runs both visible and hidden tests. A submission passes only if both suites pass.
+
+Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-003.md#ac-29), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-003.md#ac-30) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-006.md#ac-13) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
+
+## Local exercise creation
+
+Students and teachers can use the exercise template manually or with their own coding agent.
+Local checks require no assignment and create no submission history.
+The Gym provides the specification, agent instructions and local validator. During authoring, the local validator runs both suites twice on the starter and twice on the reference solution, just as the server does before publication. Only teachers can publish exercises.
+
+Exercises can contain several Python modules and use only the standard library. Both suites use `unittest`. Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
+
+## Accounts and groups
+
+Administrators use the CLI to create teacher accounts, reset passwords and deactivate accounts. Teachers manage their own groups and create assignments exclusively in the web application.
+Teachers share one reusable code per group. Students register without email and sign in with a username and password.
+Signed-in students can join additional groups immediately by entering each group's active invitation code.
+A removed account can rejoin only with the group teacher’s explicit permission, even if the code changes.
+Students and teachers authorize the VS Code extension in the browser.
+Names are self-reported. Local exports describe activity within one instance.
+
+## Open decisions
+
+Isolation of submitted code, resource limits and cleanup remain open. See the [handoff](../handoff.md) for the next interview question.
+
+## Original product context
+
+The [team’s original catalog](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/functional-requirements/fr/FR-003.md) was removed before handoff.
+The later product included [audience rules](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/functional-requirements/fr/FR-009.md) and [independent submission checks](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/architecture/adr/ADR-004.md).
+The [Week 8 discussion](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/reports/week-08/meeting-transcript.md) also covers manual and assisted authoring at 00:06:43.
