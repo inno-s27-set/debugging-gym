@@ -26,6 +26,7 @@ Active requirements describe behavior in the current scope. Each record identifi
 | [FR-018](fr/FR-018.md) | Sign in to VS Code through the browser | VS Code extension, Gym web application, Gym API |
 | [FR-019](fr/FR-019.md) | Create an assignment for one group | Gym API, teacher web interface |
 | [FR-020](fr/FR-020.md) | Initialize lab data and offer optional examples | Local Gym instance, deployment script, administrator CLI |
+| [FR-021](fr/FR-021.md) | Schedule verification work on one VM | Gym API, verification worker |
 
 ## Inactive
 
