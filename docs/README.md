@@ -31,7 +31,10 @@ Only teachers can publish revisions. Students access published exercises only th
 
 This is a product draft for review. No behavior has been verified in an implementation.
 Active records are in scope even when details are still proposed. Inactive records appear separately in each index.
-Identifiers are local to this repository. Links labelled “team” point to the original project.
+Identifiers are local to this repository. Record each decision in the [record type it affects](constraints/README.md#how-to-maintain-the-register).
+**Accepted** identifies a choice the Gym has adopted. **Proposed** identifies an option still under review. In a mixed record, each label applies only to the stated choice.
+Preserve the facts and rationale behind an accepted choice in its record. When replacing it, mark the old record **Superseded**, explain why and link its successor in the inactive index.
+For environmental evidence, include the revision or observation date and the relevant values. A link to current settings alone cannot explain a past decision.
 
 ## Record indexes
 
@@ -73,6 +76,7 @@ Identifiers are local to this repository. Links labelled “team” point to the
 | [ADR-003 · Bundle Gym service images](architecture/adr/ADR-003.md) | How can students use Compose without Nix commands or registry access in class? |
 | [ADR-004 · Store verification jobs in PostgreSQL](architecture/adr/ADR-004.md) | How can students inspect pending jobs and recover them after restart? |
 | [ADR-005 · Run tests with the solution](architecture/adr/ADR-005.md) | How can the worker report failures without forwarding arbitrary text from submitted code? |
+| [ADR-006 · Browser sessions](architecture/adr/ADR-006.md) | How can the Gym revoke access across browser and extension sessions? |
 
 ## Example used in the criteria
 
@@ -139,9 +143,3 @@ Names are self-reported. Local exports describe activity within one instance.
 ## Open decisions
 
 Isolation of submitted code, resource limits and cleanup remain open.
-
-## Original product context
-
-The [team’s original catalog](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/functional-requirements/fr/FR-003.md) was removed before handoff.
-The later product included [audience rules](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/functional-requirements/fr/FR-009.md) and [independent submission checks](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/docs/architecture/adr/ADR-004.md).
-The [Week 8 discussion](https://github.com/team-ok-ITPD/team-OK-itpd/blob/9bcba36/reports/week-08/meeting-transcript.md) also covers manual and assisted authoring at 00:06:43.

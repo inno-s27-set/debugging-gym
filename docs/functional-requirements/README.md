@@ -1,6 +1,6 @@
 # Functional requirements
 
-Active requirements describe behavior in the current scope. Each record identifies agreed behavior and details still under review.
+Active requirements describe behavior in the current scope. Each record identifies accepted behavior and details still under review.
 
 ## Active
 

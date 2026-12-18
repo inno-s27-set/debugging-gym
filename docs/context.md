@@ -3,7 +3,7 @@
 Debugging Gym gives first-year students practice taking responsibility for a software change.
 A learner should be able to reproduce a failure, trace it to its cause, explain why a repair should work and check a case that could prove them wrong.
 Those skills carry into the summer Software Project (SWP), including work on code generated with an AI agent.
-The [SET teaching goals](../../design/design-handoff.md#what-the-instructor-decided) require a learner to be able to complete the work with documentation and conventional tools.
+The [course constraints](constraints/con/CON-001.md) require a learner to be able to complete the work with documentation and conventional tools.
 
 ## Two ways to use the Gym
 
@@ -15,8 +15,8 @@ A useful explanation identifies what the repair assumed about the order of submi
 
 **Investigate the application itself.** The same counting mistake could appear on a teacher’s dashboard.
 A learner can compare stored attempts in PostgreSQL with a query result, inspect the service in the debugger, deploy a change and check the dashboard again.
-The [week 7 pilot](../../design/pilots/week7/week7.md) uses a second exercise to reveal a missing filter.
-A passing result for one exercise alone would miss that defect.
+In the week 7 example, a query for exercise X also returns a submission for Y.
+Filtering out Y leaves three attempts for X. If the dashboard still shows three students, the learner can inspect the service to see whether it counts rows or distinct student IDs. The correct count is two.
 
 These are different kinds of work. A **Gym exercise** is a Python project assigned inside the application.
 A **SET lab** is a course activity that can change the application, its deployment or its data.
@@ -37,7 +37,7 @@ Local results and timestamps serve the investigation. SET assessment is separate
 Course maintainers use Nix to prepare the environment and bundle fixed dependencies.
 Students work with Git, SSH, Docker Compose, VS Code and SQL.
 They build the application from their own fork so they can connect a particular change to the behavior they observe on staging.
-The [deployment decision](../../design/decisions/C001-staging.md) introduces a supplied command, exposes its steps in week 4 and then returns to the command.
+The [SET deployment workflow](architecture/adr/ADR-003.md#course-deployment-constraint) introduces a supplied command, exposes its steps in week 4 and then returns to the command.
 
 The application starts empty. A lab can supply a reproducible starting state, while an independent user can request sample data.
 [FR-020](functional-requirements/fr/FR-020.md) explains how deployment preserves work when a learner retries or changes revisions.

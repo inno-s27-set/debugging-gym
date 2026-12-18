@@ -27,7 +27,7 @@ See [assumptions](../assumptions/README.md) for claims about the environment and
 
 ## How to maintain the register
 
-Record a constraint when the course or operating environment limits the available designs. Agreement alone does not determine the record type.
+Record a constraint when the course or operating environment limits the available designs. Record an uncertain claim that needs evidence in the [assumptions register](../assumptions/README.md).
 
 - Describe what the Gym must do in a [functional requirement](../functional-requirements/README.md), including rejection, timing and recovery rules.
 - Describe how well it must work in a [quality requirement](../quality-requirements/README.md).
@@ -38,7 +38,7 @@ For example, [CON-018](con/CON-018.md) imposes one memory budget across exercise
 Give each constraint a stable `CON-NNN` ID, create `con/CON-NNN.md` and link it in the Active table.
 Record its status, scope, source and design consequence.
 
-- **Agreed** means the instructor or an accepted course decision established the constraint.
+- **Accepted** means the Gym has adopted this limit for the stated scope.
 - **Environment** describes conditions to verify when a VM profile or lab changes.
 
 Keep proposals in the relevant requirement or architecture record until decided.
