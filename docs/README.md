@@ -39,6 +39,7 @@ Identifiers are local to this repository. Links labelled “team” point to the
 - [Quality requirements](quality-requirements/README.md)
 - [Architecture](architecture/README.md)
 - [Constraints](constraints/README.md)
+- [Assumptions](assumptions/README.md)
 
 ## Review questions
 

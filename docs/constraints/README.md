@@ -2,6 +2,8 @@
 
 Use these constraints to check design choices against course commitments. See the [project context](../context.md) for teaching goals.
 
+See [assumptions](../assumptions/README.md) for claims about the environment and workload that still need evidence.
+
 ## Active
 
 | CON | Title |
