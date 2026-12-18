@@ -4,6 +4,7 @@ title: Decompose oversized functional requirements
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:12:00Z'
+updated_date: '2026-12-18T15:19:47Z'
 labels:
   - docs
 dependencies: []
@@ -26,6 +27,7 @@ FR-003 (40 acceptance criteria, 303 lines) and FR-006 (24 ACs, 161 lines) are ep
 - [ ] #4 FR-020, FR-015, FR-005 and FR-016 no longer bundle separable requirements; FR-011 boundary against CON-004 and QR-002 is clarified
 - [ ] #5 Every split states its Accepted versus Proposed status per statement, and no acceptance criterion is lost or weakened in a split
 - [ ] #6 docs/functional-requirements/README.md, docs/README.md review table and all cross-links resolve to the new records
+- [ ] #7 Changed files are formatted: `nix fmt` run at the repository root after the last edit and `nix develop --command lychee --offline .` passes with no errors
 <!-- AC:END -->
 
 ## Definition of Done

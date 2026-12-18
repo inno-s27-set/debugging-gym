@@ -4,6 +4,7 @@ title: Consider automated code review of retained submissions
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:44:59Z'
+updated_date: '2026-12-18T15:19:48Z'
 labels:
   - docs
 dependencies: []
@@ -28,6 +29,7 @@ Context preserved from the former Possible future code review section: a teacher
 - [ ] #1 A decision records whether automated linter or LLM review of retained submissions is in scope, with selection and timing stated
 - [ ] #2 Any external processing of student submissions is explicitly approved or ruled out before review is offered
 - [ ] #3 Review scope states the cost bound, such as latest submission per student, before any model calls are introduced
+- [ ] #4 Changed files are formatted: `nix fmt` run at the repository root after the last edit and `nix develop --command lychee --offline .` passes with no errors
 <!-- AC:END -->
 
 ## Definition of Done
