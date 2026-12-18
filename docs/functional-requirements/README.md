@@ -31,6 +31,8 @@ Active requirements describe behavior in the current scope. Each record identifi
 | [FR-023](fr/FR-023.md) | End a check that exceeds a resource limit | Web application, VS Code extension, verification worker |
 | [FR-024](fr/FR-024.md) | Retry an infrastructure failure once and ignore duplicate deliveries | Web application, VS Code extension, verification worker |
 | [FR-025](fr/FR-025.md) | Report a verification error with a reference ID | Web application, VS Code extension, verification worker |
+| [FR-026](fr/FR-026.md) | Confirm hidden-test labels before publication | VS Code workspace extension, Gym API |
+| [FR-027](fr/FR-027.md) | Validate an exercise before publication | VS Code workspace extension, local validator, Gym API, verification worker |
 
 ## Inactive
 

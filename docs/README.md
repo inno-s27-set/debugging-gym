@@ -23,7 +23,7 @@ The command [rolls back incomplete setup](functional-requirements/fr/FR-020.md#a
 Each assignment targets one group and uses one immutable revision of a Python exercise. Teachers can reuse the revision in separate assignments for other groups. A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
 [Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
 Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
-Before publication, the server checks that the dependency files match the course runtime and that the runtime is available and runs both test suites twice on the starter and twice on the reference solution in the offline verification environment. Both starter runs must reproduce the declared failures, including at least one visible failure. Both reference runs must pass.
+Before publication, the server checks that the dependency files match the course runtime and that the runtime is available and applies the [validation gate](functional-requirements/fr/FR-027.md) in the offline verification environment.
 An accepted publication [continues after VS Code disconnects](functional-requirements/fr/FR-021.md#ac-09). The teacher can retrieve the outcome after reconnecting. A queued publication [keeps its files and position across VM restarts](functional-requirements/fr/FR-021.md#ac-10).
 A worker crash during validation or a validation container startup failure [ends publication without automatic retry](functional-requirements/fr/FR-021.md#ac-11).
 If preparation or validation fails, publication stops and VS Code explains the failure. The teacher can retry from the local project.
@@ -73,6 +73,8 @@ For environmental evidence, include the revision or observation date and the rel
 | [FR-023 · End a check that exceeds a resource limit](functional-requirements/fr/FR-023.md) | When does a run end as `Timed out` or `Memory limit exceeded` instead of `Passed` or `Failed`? |
 | [FR-024 · Retry an infrastructure failure once](functional-requirements/fr/FR-024.md) | Which failures retry once under the original attempt, and when are duplicate deliveries ignored? |
 | [FR-025 · Report a verification error](functional-requirements/fr/FR-025.md) | What does a student see when verification ends without a usable result? |
+| [FR-026 · Confirm hidden-test labels](functional-requirements/fr/FR-026.md) | Can the teacher review the exact student-facing label and block a disclosure before publication? |
+| [FR-027 · Validate an exercise](functional-requirements/fr/FR-027.md) | Does the exercise pass the same four-run validation gate locally and on the server before publication? |
 | [QR-001 · Exercise correctness](quality-requirements/qr/QR-001.md) | How does an author know that a supplied exercise works? |
 | [QR-002 · Verify submissions without network access](quality-requirements/qr/QR-002.md) | Can both suites run with the shared runtime while external connections are blocked? |
 | [QR-003 · Run the Gym on every student VM](quality-requirements/qr/QR-003.md) | Can the whole class start and inspect individual instances within the available VM resources? |
@@ -115,7 +117,7 @@ Each VM queues accepted submissions in PostgreSQL alongside the attempts. Each V
 The Gym ignores duplicate job deliveries during verification and after a result is saved.
 A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. Once the failed run stops, the [retry runs first](functional-requirements/fr/FR-021.md#ac-07). Waiting submissions and publications then resume in arrival order. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
 Visible and hidden tests share a 10-second limit starting when test execution begins. A run that exceeds it receives a final `Timed out` result with no automatic retry.
-Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-006.md#ac-15).
+Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-023.md#ac-07).
 A [confirmed memory-limit termination](functional-requirements/fr/FR-023.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
 If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-025.md#ac-03), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
 An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes. Students can also return later to see the result.
@@ -123,13 +125,13 @@ An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes aut
 If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-005.md#interrupted-submission), it checks whether that specific submission was accepted. Only confirmed nonacceptance prompts the student to submit again.
 Students checking an assigned repair locally run only the visible tests. The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal. The worker runs both visible and hidden tests. A submission passes only if both suites pass.
 
-Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-006.md#ac-13) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
+Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-026.md#ac-01) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
 
 ## Local exercise creation
 
 Students and teachers can use the exercise template manually or with their own coding agent.
 Local checks require no assignment and create no submission history.
-The Gym provides the specification, agent instructions and local validator. During authoring, the local validator runs both suites twice on the starter and twice on the reference solution, just as the server does before publication. Only teachers can publish exercises.
+The Gym provides the specification, agent instructions and local validator. During authoring, the local validator applies the same [validation gate](functional-requirements/fr/FR-027.md) as the server before publication. Only teachers can publish exercises.
 
 Exercises can contain several Python modules and use third-party packages pinned by the course. Both suites use `unittest`. Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
 
