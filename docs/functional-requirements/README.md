@@ -2,6 +2,63 @@
 
 Active requirements describe behavior in the current scope. Each record identifies accepted behavior and details still under review.
 
+## Record template
+
+Copy this skeleton for a new requirement. Header fields come first, in this order:
+
+```markdown
+# FR-NNN · <Title>
+
+- **Status** — Accepted | Proposed | Mixed. <Which statements are accepted or proposed>
+- **Priority** — High | Medium | Low. <First-SET-offering rationale>
+- **Source/rationale** — <Where this came from and why it is needed>
+- **Traces to** — <Related requirements, constraints, quality requirements and ADRs>
+- **Components** — <Each component once>
+
+## Behavior
+
+<Observable behavior only>
+
+## Acceptance criteria
+
+### AC-01
+
+<One Given/When/Then assertion>
+
+## Open issues
+
+<Unresolved decisions or values; write "None." rather than omitting the section>
+
+## Out of scope
+
+<Explicit non-goals and rules owned by other records; write "None." rather than omitting the section>
+```
+
+- **Status** is stated per statement. Start the field with exactly one of `Accepted`, `Proposed` or `Mixed`, so the accepted baseline can be read from the header. A wholly `Accepted` or `Proposed` record needs no per-statement labels. In a `Mixed` record, label each differing Behavior paragraph or acceptance criterion — for example a `**Proposed**` paragraph lead-in or an `### AC-02 · Proposed` heading — and enumerate the accepted and proposed parts in the Status field. A proposed mechanism cited from an ADR does not relabel the accepted outcome it implements.
+- **Priority** is the requirement's priority for the first SET offering: `High` for the core classroom workflow, `Medium` for behavior needed in that workflow but with a workable alternative, and `Low` for deferrable behavior.
+- **Source/rationale** says where the requirement came from (a lab workflow, an interview decision, a linked record) and why it is needed. **Traces to** lists related records; it does not replace the source or rationale. When a split creates a record or moves criteria into it, add a `Moved here` or `Moved to successor FRs` line after **Components** mapping the predecessor FR and criterion numbers.
+- The component field is always named **Components** — not `Container` or `Containers`.
+- **Behavior**, **Open issues** and **Out of scope** are separate top-level sections. Behavior states observable behavior only; unresolved decisions and values go under Open issues, and non-goals or rules owned elsewhere go under Out of scope. Additional subsections inside Behavior are welcome, but Open issues and Out of scope must not be folded into it.
+
+## Hygiene rules
+
+- **Size.** Review a record for splitting when it has more than roughly 10 acceptance criteria, more than 2 actors or more than 2 components. Actors are the roles that initiate or observe the behavior; components are the entries in the **Components** field. Split at a cohesive seam, or record in Source/rationale why the parts must stay together.
+- **One assertion per acceptance criterion.** Each criterion gives one verdict that can pass or fail on its own. Shared setup is fine; outcomes that can fail independently belong in separate criteria.
+- **Single-source duplicated rules.** State each rule once in its owning requirement, constraint, quality requirement or ADR. Other records link to it and name only the scope that applies to them; they do not restate its values or parameters.
+- **Mechanism belongs in ADRs.** Functional requirements state outcomes, errors and timing that actors can observe. How a result is stored, transported or identified internally — generated IDs, queue and retry mechanics, output plumbing — belongs in an ADR that the requirement links to. If a change would be invisible to every actor, it is mechanism, not behavior.
+- **Cross-links target headings, not criterion anchors.** Link to the requirement plus a heading anchor (for example `FR-021.md#behavior` or a named subsection slug), not to an individual `#ac-NN` anchor that renumbering breaks.
+- **Stable criterion numbers.** Acceptance-criterion numbers are unique within a record. When criteria move in a split, the predecessor keeps its retained numbers and the receiving record renumbers its own criteria from `AC-01`, with the `Moved` line above recording the mapping.
+
+Existing records keep their established structure; new and substantially edited records follow this template. Renaming a field or a status in an existing record must not change its normative content.
+
+## Checklist
+
+- [ ] Header fields present in template order, with per-statement `Accepted`/`Proposed` status and the uniform **Components** field name.
+- [ ] Size reviewed against the splitting triggers; one assertion per acceptance criterion.
+- [ ] Duplicated rules linked, not restated; mechanisms deferred to ADRs.
+- [ ] Cross-links target FR plus heading; Behavior, Open issues and Out of scope kept separate.
+- [ ] Criterion IDs unique, with split mappings recorded, and the index below plus the [review table](../README.md) updated so every link resolves.
+
 ## Active
 
 | FR | Title | Components |
