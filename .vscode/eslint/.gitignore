@@ -1,0 +1,6 @@
+# Maintained by the shared inno-md-format shellHook (the md-shell-hook
+# package from the course flake's nix/md-format-module.nix):
+# symlinks into the Nix store, recreated on every direnv load.
+eslint.config.mjs
+prettier.config.mjs
+node_modules

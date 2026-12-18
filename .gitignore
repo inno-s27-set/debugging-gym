@@ -1,1 +1,8 @@
 /handoff.md
+.scratch
+/result
+__pycache__
+node_modules/
+.direnv
+.local/
+.ruff_cache/

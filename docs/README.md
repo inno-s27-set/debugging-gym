@@ -2,9 +2,11 @@
 
 Start with the [project context](context.md) for the teaching goals and the [constraints register](constraints/README.md) for the limits that shape the design.
 
-The Gym is an educational product. Every SET student runs the application on their own course VM.
+The Gym is an educational product.
+Every SET student runs the application on their own course VM.
 Students should be able to inspect and troubleshoot its services using tools they can reuse in SWP.
-Course maintainers use Nix to supply the environment. [QR-003](quality-requirements/qr/QR-003.md) describes how to check classroom readiness.
+Course maintainers use Nix to supply the environment.
+[QR-003](quality-requirements/qr/QR-003.md) describes how to check classroom readiness.
 
 ## Independent educational instances
 
@@ -12,29 +14,53 @@ Each SET student operates a complete Gym instance and can try all three roles on
 Throughout these requirements, “administrator”, “teacher” and “student” describe roles within that instance.
 For example, one learner can create a teacher account through the CLI, publish and assign an exercise as the teacher, submit a repair through a student account and review the result as the teacher.
 
-The server and verification worker run on that VM. Accounts, groups, assignments, attempts and reports belong to the instance.
-The workflow requires no shared Gym server or instructor access to student VMs. SET assessment happens separately.
-The VM owner can inspect files and change local records. Hidden tests are withheld from the student role through the application, but the VM owner can inspect them.
+The server and verification worker run on that VM.
+Accounts, groups, assignments, attempts and reports belong to the instance.
+The workflow requires no shared Gym server or instructor access to student VMs.
+SET assessment happens separately.
+The VM owner can inspect files and change local records.
+Hidden tests are withheld from the student role through the application, but the VM owner can inspect them.
 
-The application starts empty by default. The first deployment of each lab loads its required records in one database transaction. After rollback, rerunning `./lab deploy` retries initialization. Redeploying preserves student work. The optional [`./lab seed` command](functional-requirements/fr/FR-028.md) creates a teacher, an enrolled student and a group with the counting exercise assigned. Repeating it preserves edits and attempts. A username conflict on first use leaves the instance unchanged.
-The command [rolls back incomplete setup](functional-requirements/fr/FR-028.md#ac-06) and displays separate random passwords once after successful setup. Recover a lost password through the [administrator CLI](functional-requirements/fr/FR-028.md#ac-05).
+The application starts empty by default.
+The first deployment of each lab loads its required records in one database transaction.
+After rollback, rerunning `./lab deploy` retries initialization.
+Redeploying preserves student work.
+The optional [`./lab seed` command](functional-requirements/fr/FR-028.md) creates a teacher, an enrolled student and a group with the counting exercise assigned.
+Repeating it preserves edits and attempts.
+A username conflict on first use leaves the instance unchanged.
+The command [rolls back incomplete setup](functional-requirements/fr/FR-028.md#ac-06) and displays separate random passwords once after successful setup.
+Recover a lost password through the [administrator CLI](functional-requirements/fr/FR-028.md#ac-05).
 
 ## Assignment workflow
-Each assignment targets one group and uses one immutable revision of a Python exercise. Teachers can reuse the revision in separate assignments for other groups. A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
+
+Each assignment targets one group and uses one immutable revision of a Python exercise.
+Teachers can reuse the revision in separate assignments for other groups.
+A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
 [Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
 Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
 Before publication, the server checks that the dependency files match the course runtime and that the runtime is available and applies the [validation gate](functional-requirements/fr/FR-027.md) in the offline verification environment.
-An accepted publication [continues after VS Code disconnects](functional-requirements/fr/FR-021.md#ac-09). The teacher can retrieve the outcome after reconnecting. A queued publication [keeps its files and position across VM restarts](functional-requirements/fr/FR-021.md#ac-10).
+An accepted publication [continues after VS Code disconnects](functional-requirements/fr/FR-021.md#ac-09).
+The teacher can retrieve the outcome after reconnecting.
+A queued publication [keeps its files and position across VM restarts](functional-requirements/fr/FR-021.md#ac-10).
 A worker crash during validation or a validation container startup failure [ends publication without automatic retry](functional-requirements/fr/FR-021.md#ac-11).
-If preparation or validation fails, publication stops and VS Code explains the failure. The teacher can retry from the local project.
-Only teachers can publish revisions. Students access published exercises only through assignments to their groups.
+If preparation or validation fails, publication stops and VS Code explains the failure.
+The teacher can retry from the local project.
+Only teachers can publish revisions.
+Students access published exercises only through assignments to their groups.
 
-This is a product draft for review. No behavior has been verified in an implementation.
-Active records are in scope even when details are still proposed. Inactive records appear separately in each index.
-Identifiers are local to this repository. Record each decision in the [record type it affects](constraints/README.md#how-to-maintain-the-register).
-**Accepted** identifies a choice the Gym has adopted. **Proposed** identifies an option still under review. In a mixed record, each label applies only to the stated choice.
-Preserve the facts and rationale behind an accepted choice in its record. When replacing it, mark the old record **Superseded**, explain why and link its successor in the inactive index.
-For environmental evidence, include the revision or observation date and the relevant values. A link to current settings alone cannot explain a past decision.
+This is a product draft for review.
+No behavior has been verified in an implementation.
+Active records are in scope even when details are still proposed.
+Inactive records appear separately in each index.
+Identifiers are local to this repository.
+Record each decision in the [record type it affects](constraints/README.md#how-to-maintain-the-register).
+**Accepted** identifies a choice the Gym has adopted.
+**Proposed** identifies an option still under review.
+In a mixed record, each label applies only to the stated choice.
+Preserve the facts and rationale behind an accepted choice in its record.
+When replacing it, mark the old record **Superseded**, explain why and link its successor in the inactive index.
+For environmental evidence, include the revision or observation date and the relevant values.
+A link to current settings alone cannot explain a past decision.
 
 ## Record indexes
 
@@ -46,110 +72,159 @@ For environmental evidence, include the revision or observation date and the rel
 
 ## Review questions
 
-| Record | Review question |
-| --- | --- |
-| [FR-001 · Reproduce a defect](functional-requirements/fr/FR-001.md) | Can the learner see which result was wrong and repeat the failure? |
-| [FR-002 · Check a repair](functional-requirements/fr/FR-002.md) | Can the learner distinguish a passing check from a broken test run? |
-| [FR-003 · Verify a submission](functional-requirements/fr/FR-003.md) | Can the student track a queued attempt and distinguish test failures from service errors? |
-| [FR-004 · Open an assignment in VS Code](functional-requirements/fr/FR-004.md) | Where do the files go, and what happens to saved edits? |
-| [FR-005 · Submit saved files](functional-requirements/fr/FR-005.md) | Which version is checked when saved edits differ from Git history? |
-| [FR-006 · Author an exercise in VS Code](functional-requirements/fr/FR-006.md) | Can a teacher validate and publish an exercise from the editor? |
-| [FR-007 · Keep assignments on the published revision](functional-requirements/fr/FR-007.md) | What happens to existing work when a teacher publishes an update? |
-| [FR-008 · Restrict exercise access to assignments](functional-requirements/fr/FR-008.md) | Does publication alone give students access? |
-| [FR-009 · Keep attempts tied to assignments](functional-requirements/fr/FR-009.md) | What happens when two assignments use the same revision? |
-| [FR-010 · Create and validate exercises locally](functional-requirements/fr/FR-010.md) | Can students create their own exercises without a Gym account or AI provider? |
-| [FR-011 · Prepare a multi-file Python exercise](functional-requirements/fr/FR-011.md) | How do the editor and worker run exercises without package downloads? |
-| [FR-012 · Limit solution uploads](functional-requirements/fr/FR-012.md) | What happens when one file or the entire solution exceeds a limit? |
-| [FR-013 · Allow repeated submissions](functional-requirements/fr/FR-013.md) | When can a student submit again? |
-| [FR-014 · Make deadlines optional and accept late submissions](functional-requirements/fr/FR-014.md) | Which timestamp determines whether an attempt is late? |
-| [FR-015 · Export assignment results as CSV](functional-requirements/fr/FR-015.md) | Which local attempts appear in the assigning teacher's CSV, with which fields? |
-| [FR-016 · Register and join a group](functional-requirements/fr/FR-016.md) | How does a teacher enroll a class without email? |
-| [FR-017 · Administer accounts through the CLI](functional-requirements/fr/FR-017.md) | Which account operations require an administrator? |
-| [FR-018 · Sign in to VS Code through the browser](functional-requirements/fr/FR-018.md) | How do students and teachers authorize the extension and end its access? |
-| [FR-019 · Create an assignment for one group](functional-requirements/fr/FR-019.md) | Can two groups use the same revision with separate deadlines and results? |
-| [FR-020 · Initialize lab data on first deployment](functional-requirements/fr/FR-020.md) | How does first deployment load required lab records exactly once, and what happens on retry? |
-| [FR-021 · Schedule verification work on one VM](functional-requirements/fr/FR-021.md) | In what order do submissions, retries and publication validation run on one VM, and what survives a restart? |
-| [FR-022 · Give hidden-test feedback without disclosing details](functional-requirements/fr/FR-022.md) | What does a student see for a failed hidden test, and what is withheld? |
-| [FR-023 · End a check that exceeds a resource limit](functional-requirements/fr/FR-023.md) | When does a run end as `Timed out` or `Memory limit exceeded` instead of `Passed` or `Failed`? |
-| [FR-024 · Retry an infrastructure failure once](functional-requirements/fr/FR-024.md) | Which failures retry once under the original attempt, and when are duplicate deliveries ignored? |
-| [FR-025 · Report a verification error](functional-requirements/fr/FR-025.md) | What does a student see when verification ends without a usable result? |
-| [FR-026 · Confirm hidden-test labels](functional-requirements/fr/FR-026.md) | Can the teacher review the exact student-facing label and block a disclosure before publication? |
-| [FR-027 · Validate an exercise](functional-requirements/fr/FR-027.md) | Does the exercise pass the same four-run validation gate locally and on the server before publication? |
-| [FR-028 · Offer optional sample data](functional-requirements/fr/FR-028.md) | How does `./lab seed` create the example once, and what happens on conflict or repeat? |
-| [FR-029 · Inspect submitted files](functional-requirements/fr/FR-029.md) | Can the assigning teacher open the exact files behind every attempt, including after deactivation? |
-| [FR-030 · Recover an interrupted submission](functional-requirements/fr/FR-030.md) | If the response is lost before an attempt ID arrives, how does VS Code avoid duplicate submissions? |
-| [FR-031 · Manage invitation codes and removals](functional-requirements/fr/FR-031.md) | When a code is replaced or a student removed, who can join or rejoin? |
-| [QR-001 · Exercise correctness](quality-requirements/qr/QR-001.md) | How does an author know that a supplied exercise works? |
-| [QR-002 · Verify submissions without network access](quality-requirements/qr/QR-002.md) | Can both suites run with the shared runtime while external connections are blocked? |
-| [QR-003 · Run the Gym on every student VM](quality-requirements/qr/QR-003.md) | Can the whole class start and inspect individual instances within the available VM resources? |
-| [ADR-001 · Dependency direction](architecture/adr/ADR-001.md) | Which rules can we test without starting the application? |
-| [ADR-002 · Shared Python runtime](architecture/adr/ADR-002.md) | How could the verification VM carry its runtime for offline startup? |
-| [ADR-003 · Bundle Gym service images](architecture/adr/ADR-003.md) | How can students use Compose without Nix commands or registry access in class? |
-| [ADR-004 · Store verification jobs in PostgreSQL](architecture/adr/ADR-004.md) | How can students inspect pending jobs and recover them after restart? |
-| [ADR-005 · Run tests with the solution](architecture/adr/ADR-005.md) | How can the worker report failures without forwarding arbitrary text from submitted code? |
-| [ADR-006 · Browser sessions](architecture/adr/ADR-006.md) | How can the Gym revoke access across browser and extension sessions? |
+| Record                                                                                                | Review question                                                                                              |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [FR-001 · Reproduce a defect](functional-requirements/fr/FR-001.md)                                   | Can the learner see which result was wrong and repeat the failure?                                           |
+| [FR-002 · Check a repair](functional-requirements/fr/FR-002.md)                                       | Can the learner distinguish a passing check from a broken test run?                                          |
+| [FR-003 · Verify a submission](functional-requirements/fr/FR-003.md)                                  | Can the student track a queued attempt and distinguish test failures from service errors?                    |
+| [FR-004 · Open an assignment in VS Code](functional-requirements/fr/FR-004.md)                        | Where do the files go, and what happens to saved edits?                                                      |
+| [FR-005 · Submit saved files](functional-requirements/fr/FR-005.md)                                   | Which version is checked when saved edits differ from Git history?                                           |
+| [FR-006 · Author an exercise in VS Code](functional-requirements/fr/FR-006.md)                        | Can a teacher validate and publish an exercise from the editor?                                              |
+| [FR-007 · Keep assignments on the published revision](functional-requirements/fr/FR-007.md)           | What happens to existing work when a teacher publishes an update?                                            |
+| [FR-008 · Restrict exercise access to assignments](functional-requirements/fr/FR-008.md)              | Does publication alone give students access?                                                                 |
+| [FR-009 · Keep attempts tied to assignments](functional-requirements/fr/FR-009.md)                    | What happens when two assignments use the same revision?                                                     |
+| [FR-010 · Create and validate exercises locally](functional-requirements/fr/FR-010.md)                | Can students create their own exercises without a Gym account or AI provider?                                |
+| [FR-011 · Prepare a multi-file Python exercise](functional-requirements/fr/FR-011.md)                 | How do the editor and worker run exercises without package downloads?                                        |
+| [FR-012 · Limit solution uploads](functional-requirements/fr/FR-012.md)                               | What happens when one file or the entire solution exceeds a limit?                                           |
+| [FR-013 · Allow repeated submissions](functional-requirements/fr/FR-013.md)                           | When can a student submit again?                                                                             |
+| [FR-014 · Make deadlines optional and accept late submissions](functional-requirements/fr/FR-014.md)  | Which timestamp determines whether an attempt is late?                                                       |
+| [FR-015 · Export assignment results as CSV](functional-requirements/fr/FR-015.md)                     | Which local attempts appear in the assigning teacher's CSV, with which fields?                               |
+| [FR-016 · Register and join a group](functional-requirements/fr/FR-016.md)                            | How does a teacher enroll a class without email?                                                             |
+| [FR-017 · Administer accounts through the CLI](functional-requirements/fr/FR-017.md)                  | Which account operations require an administrator?                                                           |
+| [FR-018 · Sign in to VS Code through the browser](functional-requirements/fr/FR-018.md)               | How do students and teachers authorize the extension and end its access?                                     |
+| [FR-019 · Create an assignment for one group](functional-requirements/fr/FR-019.md)                   | Can two groups use the same revision with separate deadlines and results?                                    |
+| [FR-020 · Initialize lab data on first deployment](functional-requirements/fr/FR-020.md)              | How does first deployment load required lab records exactly once, and what happens on retry?                 |
+| [FR-021 · Schedule verification work on one VM](functional-requirements/fr/FR-021.md)                 | In what order do submissions, retries and publication validation run on one VM, and what survives a restart? |
+| [FR-022 · Give hidden-test feedback without disclosing details](functional-requirements/fr/FR-022.md) | What does a student see for a failed hidden test, and what is withheld?                                      |
+| [FR-023 · End a check that exceeds a resource limit](functional-requirements/fr/FR-023.md)            | When does a run end as `Timed out` or `Memory limit exceeded` instead of `Passed` or `Failed`?               |
+| [FR-024 · Retry an infrastructure failure once](functional-requirements/fr/FR-024.md)                 | Which failures retry once under the original attempt, and when are duplicate deliveries ignored?             |
+| [FR-025 · Report a verification error](functional-requirements/fr/FR-025.md)                          | What does a student see when verification ends without a usable result?                                      |
+| [FR-026 · Confirm hidden-test labels](functional-requirements/fr/FR-026.md)                           | Can the teacher review the exact student-facing label and block a disclosure before publication?             |
+| [FR-027 · Validate an exercise](functional-requirements/fr/FR-027.md)                                 | Does the exercise pass the same four-run validation gate locally and on the server before publication?       |
+| [FR-028 · Offer optional sample data](functional-requirements/fr/FR-028.md)                           | How does `./lab seed` create the example once, and what happens on conflict or repeat?                       |
+| [FR-029 · Inspect submitted files](functional-requirements/fr/FR-029.md)                              | Can the assigning teacher open the exact files behind every attempt, including after deactivation?           |
+| [FR-030 · Recover an interrupted submission](functional-requirements/fr/FR-030.md)                    | If the response is lost before an attempt ID arrives, how does VS Code avoid duplicate submissions?          |
+| [FR-031 · Manage invitation codes and removals](functional-requirements/fr/FR-031.md)                 | When a code is replaced or a student removed, who can join or rejoin?                                        |
+| [QR-001 · Exercise correctness](quality-requirements/qr/QR-001.md)                                    | How does an author know that a supplied exercise works?                                                      |
+| [QR-002 · Verify submissions without network access](quality-requirements/qr/QR-002.md)               | Can both suites run with the shared runtime while external connections are blocked?                          |
+| [QR-003 · Run the Gym on every student VM](quality-requirements/qr/QR-003.md)                         | Can the whole class start and inspect individual instances within the available VM resources?                |
+| [ADR-001 · Dependency direction](architecture/adr/ADR-001.md)                                         | Which rules can we test without starting the application?                                                    |
+| [ADR-002 · Shared Python runtime](architecture/adr/ADR-002.md)                                        | How could the verification VM carry its runtime for offline startup?                                         |
+| [ADR-003 · Bundle Gym service images](architecture/adr/ADR-003.md)                                    | How can students use Compose without Nix commands or registry access in class?                               |
+| [ADR-004 · Store verification jobs in PostgreSQL](architecture/adr/ADR-004.md)                        | How can students inspect pending jobs and recover them after restart?                                        |
+| [ADR-005 · Run tests with the solution](architecture/adr/ADR-005.md)                                  | How can the worker report failures without forwarding arbitrary text from submitted code?                    |
+| [ADR-006 · Browser sessions](architecture/adr/ADR-006.md)                                             | How can the Gym revoke access across browser and extension sessions?                                         |
 
 ## Example used in the criteria
 
 The function `count_students(submissions)` receives a list of student IDs, one per submission.
-It should count each distinct ID once. The starter returns the number of submissions.
+It should count each distinct ID once.
+The starter returns the number of submissions.
 
-| Test | Input | Expected | Starter |
-| --- | --- | --- | --- |
-| `test_repeat` | `["Ana", "Ana", "Ben"]` | 2 | 3 |
-| `test_distinct` | `["Ana", "Ben"]` | 2 | 2 |
-| `test_empty` | `[]` | 0 | 0 |
+| Test            | Input                   | Expected | Starter |
+| --------------- | ----------------------- | -------- | ------- |
+| `test_repeat`   | `["Ana", "Ana", "Ben"]` | 2        | 3       |
+| `test_distinct` | `["Ana", "Ben"]`        | 2        | 2       |
+| `test_empty`    | `[]`                    | 0        | 0       |
 
-These three tests are visible. A fourth test, hidden from students, uses `["Ana", "Ben", "Ana"]` and expects 2.
+These three tests are visible.
+A fourth test, hidden from students, uses `["Ana", "Ben", "Ana"]` and expects 2.
 It catches repairs that collapse only adjacent duplicates.
 
 A repair that always subtracts one passes the reported example and fails both other cases.
-This example is illustrative. The contract applies to every exercise.
+This example is illustrative.
+The contract applies to every exercise.
 
 ## Submission verification
 
 When solution edits are unsaved, VS Code offers [Save and submit or Cancel](functional-requirements/fr/FR-005.md#ac-03).
 A [submission](functional-requirements/fr/FR-012.md) contains 1–100 eligible Python files under `src/`, up to 256 KiB each and 1 MiB combined.
-The server [retains every accepted submission](functional-requirements/fr/FR-003.md#ac-36) with its attempt ID so an earlier result can be traced to the exact files submitted. [Storage grows](architecture/adr/ADR-004.md#submission-storage) with enrollment, assignments and attempts.
+The server [retains every accepted submission](functional-requirements/fr/FR-003.md#ac-36) with its attempt ID so an earlier result can be traced to the exact files submitted.
+[Storage grows](architecture/adr/ADR-004.md#submission-storage) with enrollment, assignments and attempts.
 Automated linter or LLM review is outside the first release; see [submitted-file inspection](functional-requirements/fr/FR-029.md).
 
-Every server-verified attempt belongs to one assignment. Students can [retrieve the files from any of their own attempts](functional-requirements/fr/FR-009.md#ac-05). The assigning teacher can [inspect the code for every attempt](functional-requirements/fr/FR-029.md#ac-01) on that assignment.
-Students can submit again to the same assignment once verification finishes and at least 10 seconds have elapsed since the server accepted their previous submission. They can still submit to other assignments, even those using the same revision.
-Teachers can omit the deadline. The server records every acceptance time and labels attempts as on time or late only when a deadline exists. [Acceptance exactly at the deadline](functional-requirements/fr/FR-014.md#ac-01) is on time. Later submissions are accepted and marked late.
-The assigning teacher can download [one CSV for the whole group on one assignment](functional-requirements/fr/FR-015.md#ac-01) within the local instance. Every accepted attempt has one row. The [ten CSV fields](functional-requirements/fr/FR-015.md#csv-fields) identify the assignment, revision, student account and attempt, then report timing and verification results. The web application, VS Code and CSV share [eight status labels](functional-requirements/fr/FR-003.md#verification-status). Pending attempts show `Queued`, `Checking` or `Retrying` with blank counts. Grading takes place outside the Gym.
-Each VM queues accepted submissions in PostgreSQL alongside the attempts. Each VM runs one server-side check at a time across submissions, retries and [publication validation](functional-requirements/fr/FR-021.md#ac-01). Initial submission checks and publication requests start in [queue arrival order](functional-requirements/fr/FR-021.md#ac-02). Once [publication validation starts](functional-requirements/fr/FR-021.md#ac-05), other checks wait until all four runs finish or validation fails. Local validation in VS Code is independent. Each check runs in a fresh container without network access, using the shared runtime recorded at publication.
+Every server-verified attempt belongs to one assignment.
+Students can [retrieve the files from any of their own attempts](functional-requirements/fr/FR-009.md#ac-05).
+The assigning teacher can [inspect the code for every attempt](functional-requirements/fr/FR-029.md#ac-01) on that assignment.
+Students can submit again to the same assignment once verification finishes and at least 10 seconds have elapsed since the server accepted their previous submission.
+They can still submit to other assignments, even those using the same revision.
+Teachers can omit the deadline.
+The server records every acceptance time and labels attempts as on time or late only when a deadline exists.
+[Acceptance exactly at the deadline](functional-requirements/fr/FR-014.md#ac-01) is on time.
+Later submissions are accepted and marked late.
+The assigning teacher can download [one CSV for the whole group on one assignment](functional-requirements/fr/FR-015.md#ac-01) within the local instance.
+Every accepted attempt has one row.
+The [ten CSV fields](functional-requirements/fr/FR-015.md#csv-fields) identify the assignment, revision, student account and attempt, then report timing and verification results.
+The web application, VS Code and CSV share [eight status labels](functional-requirements/fr/FR-003.md#verification-status).
+Pending attempts show `Queued`, `Checking` or `Retrying` with blank counts.
+Grading takes place outside the Gym.
+Each VM queues accepted submissions in PostgreSQL alongside the attempts.
+Each VM runs one server-side check at a time across submissions, retries and [publication validation](functional-requirements/fr/FR-021.md#ac-01).
+Initial submission checks and publication requests start in [queue arrival order](functional-requirements/fr/FR-021.md#ac-02).
+Once [publication validation starts](functional-requirements/fr/FR-021.md#ac-05), other checks wait until all four runs finish or validation fails.
+Local validation in VS Code is independent.
+Each check runs in a fresh container without network access, using the shared runtime recorded at publication.
 The Gym ignores duplicate job deliveries during verification and after a result is saved.
-A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. Once the failed run stops, the [retry runs first](functional-requirements/fr/FR-021.md#ac-07). Waiting submissions and publications then resume in arrival order. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
-Visible and hidden tests share a 10-second limit starting when test execution begins. A run that exceeds it receives a final `Timed out` result with no automatic retry.
+A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time.
+Once the failed run stops, the [retry runs first](functional-requirements/fr/FR-021.md#ac-07).
+Waiting submissions and publications then resume in arrival order.
+Either failure during the retry ends the attempt with a verification error.
+Students see a short explanation and a reference ID for reporting the problem.
+Visible and hidden tests share a 10-second limit starting when test execution begins.
+A run that exceeds it receives a final `Timed out` result with no automatic retry.
 Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-023.md#ac-07).
 A [confirmed memory-limit termination](functional-requirements/fr/FR-023.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
 If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-025.md#ac-03), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
-An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes. Students can also return later to see the result.
-[VS Code](functional-requirements/fr/FR-030.md) links to the result in a brief notification when the student is editing another file. After reconnecting, it checks the original attempt ID automatically without resubmitting.
-If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-030.md#ac-03), it checks whether that specific submission was accepted. Only confirmed nonacceptance prompts the student to submit again.
-Students checking an assigned repair locally run only the visible tests. The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal. The worker runs both visible and hidden tests. A submission passes only if both suites pass.
+An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes.
+Students can also return later to see the result.
+[VS Code](functional-requirements/fr/FR-030.md) links to the result in a brief notification when the student is editing another file.
+After reconnecting, it checks the original attempt ID automatically without resubmitting.
+If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-030.md#ac-03), it checks whether that specific submission was accepted.
+Only confirmed nonacceptance prompts the student to submit again.
+Students checking an assigned repair locally run only the visible tests.
+The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal.
+The worker runs both visible and hidden tests.
+A submission passes only if both suites pass.
 
-Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-026.md#ac-01) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
+Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”.
+A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass.
+Students see “Skipped” without the reason.
+Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-026.md#ac-01) of all labels.
+The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
 
 ## Local exercise creation
 
 Students and teachers can use the exercise template manually or with their own coding agent.
 Local checks require no assignment and create no submission history.
-The Gym provides the specification, agent instructions and local validator. During authoring, the local validator applies the same [validation gate](functional-requirements/fr/FR-027.md) as the server before publication. Only teachers can publish exercises.
+The Gym provides the specification, agent instructions and local validator.
+During authoring, the local validator applies the same [validation gate](functional-requirements/fr/FR-027.md) as the server before publication.
+Only teachers can publish exercises.
 
-Exercises can contain several Python modules and use third-party packages pinned by the course. Both suites use `unittest`. Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
+Exercises can contain several Python modules and use third-party packages pinned by the course.
+Both suites use `unittest`.
+Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
 
 ## Accounts and groups
 
-Administrators use the CLI to create teacher accounts, reset passwords and deactivate or reactivate accounts. Teachers manage their own groups and create assignments exclusively in the web application.
-Teachers share one reusable code per group. Students register without email and sign in with a username and password.
+Administrators use the CLI to create teacher accounts, reset passwords and deactivate or reactivate accounts.
+Teachers manage their own groups and create assignments exclusively in the web application.
+Teachers share one reusable code per group.
+Students register without email and sign in with a username and password.
 Signed-in students can join additional groups immediately by entering each group's active invitation code.
 A removed account can rejoin only with the group teacher’s explicit permission, even if the code changes.
-Students and teachers [confirm a temporary pairing code from VS Code](functional-requirements/fr/FR-018.md#ac-01) in the browser. If the browser does not open, VS Code [shows a link](functional-requirements/fr/FR-018.md#ac-07). After [five minutes](functional-requirements/fr/FR-018.md#ac-03), the user can request a replacement for an expired code.
-Multiple installations can stay signed in. Users can [list and revoke individual extension sessions](functional-requirements/fr/FR-018.md#ac-05) in the web application.
-[Signing out in VS Code](functional-requirements/fr/FR-018.md#ac-04) ends only that session. A [password reset or deactivation](functional-requirements/fr/FR-017.md#ac-02) ends all browser and extension sessions for the account. Deactivation blocks new sign-ins while preserving the assigning teacher’s access to past submissions and results.
-[Reactivation](functional-requirements/fr/FR-017.md#ac-06) requires a fresh sign-in. Students regain access to their remaining groups. Teacher removals still apply.
-Names are self-reported. Local exports describe activity within one instance.
+Students and teachers [confirm a temporary pairing code from VS Code](functional-requirements/fr/FR-018.md#ac-01) in the browser.
+If the browser does not open, VS Code [shows a link](functional-requirements/fr/FR-018.md#ac-07).
+After [five minutes](functional-requirements/fr/FR-018.md#ac-03), the user can request a replacement for an expired code.
+Multiple installations can stay signed in.
+Users can [list and revoke individual extension sessions](functional-requirements/fr/FR-018.md#ac-05) in the web application.
+[Signing out in VS Code](functional-requirements/fr/FR-018.md#ac-04) ends only that session.
+A [password reset or deactivation](functional-requirements/fr/FR-017.md#ac-02) ends all browser and extension sessions for the account.
+Deactivation blocks new sign-ins while preserving the assigning teacher’s access to past submissions and results.
+[Reactivation](functional-requirements/fr/FR-017.md#ac-06) requires a fresh sign-in.
+Students regain access to their remaining groups.
+Teacher removals still apply.
+Names are self-reported.
+Local exports describe activity within one instance.
 
 ## Open decisions
 
