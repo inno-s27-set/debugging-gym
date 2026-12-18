@@ -8,7 +8,7 @@ Active requirements describe behavior in the current scope. Each record identifi
 | --- | --- | --- |
 | [FR-001](fr/FR-001.md) | Reproduce a defect | Local workspace |
 | [FR-002](fr/FR-002.md) | Check a repair | Local workspace |
-| [FR-003](fr/FR-003.md) | Verify a submission in the background | Web application, verification worker |
+| [FR-003](fr/FR-003.md) | Verify a submission in the background | Web application, VS Code extension, verification worker |
 | [FR-004](fr/FR-004.md) | Open an assignment in VS Code | Gym API, VS Code workspace extension |
 | [FR-005](fr/FR-005.md) | Submit saved files from VS Code | VS Code workspace extension, Gym API |
 | [FR-006](fr/FR-006.md) | Author an exercise in VS Code | VS Code workspace extension, Gym API |

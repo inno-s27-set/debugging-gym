@@ -1,6 +1,6 @@
 # Constraints
 
-Use these constraints to check design choices against course commitments. See the [project context](../context.md) for teaching goals and the [handoff](../../handoff.md#remaining-work) for open limits and proposals.
+Use these constraints to check design choices against course commitments. See the [project context](../context.md) for teaching goals.
 
 ## Active
 
@@ -24,12 +24,18 @@ Use these constraints to check design choices against course commitments. See th
 | [CON-016](con/CON-016.md) | Count skipped tests and prevent a pass |
 | [CON-017](con/CON-017.md) | Report confirmed memory limit violations |
 | [CON-018](con/CON-018.md) | Apply one memory limit to all exercises |
-| [CON-019](con/CON-019.md) | Queue submissions and publication requests in arrival order |
+| [CON-019](con/CON-019.md) | Schedule initial checks in arrival order and retry interrupted submissions first |
+| [CON-020](con/CON-020.md) | Preserve queued publications and require manual retry after validation failure |
+| [CON-021](con/CON-021.md) | Require a nonempty submission and limit source files |
+| [CON-024](con/CON-024.md) | Retain the files for every accepted submission |
+| [CON-025](con/CON-025.md) | Authorize and revoke VS Code sessions individually |
 
 ## Inactive
 
 | CON | Title | Reason | Successor |
 | --- | --- | --- | --- |
+| [CON-022](con/CON-022.md) | Delete submitted files after saving the final result | Later review requires the original source | [CON-023](con/CON-023.md) |
+| [CON-023](con/CON-023.md) | Retain at least the latest submission per student and assignment | Earlier attempts must remain reviewable | [CON-024](con/CON-024.md) |
 
 ## How to maintain the register
 

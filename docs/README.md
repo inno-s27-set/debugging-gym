@@ -16,13 +16,16 @@ The server and verification worker run on that VM. Accounts, groups, assignments
 The workflow requires no shared Gym server or instructor access to student VMs. SET assessment happens separately.
 The VM owner can inspect files and change local records. Hidden tests are withheld from the student role through the application, but the VM owner can inspect them.
 
-The application starts empty by default. The first deployment of each lab loads its required records in one database transaction. After rollback, rerunning `./lab deploy` retries initialization. Redeploying preserves student work. Learners can [load sample data with one optional command](functional-requirements/fr/FR-020.md) or configure the instance themselves.
+The application starts empty by default. The first deployment of each lab loads its required records in one database transaction. After rollback, rerunning `./lab deploy` retries initialization. Redeploying preserves student work. The optional [`./lab seed` command](functional-requirements/fr/FR-020.md#optional-sample-command) creates a teacher, an enrolled student and a group with the counting exercise assigned. Repeating it preserves edits and attempts. A username conflict on first use leaves the instance unchanged.
+The command [rolls back incomplete setup](functional-requirements/fr/FR-020.md#ac-12) and displays separate random passwords once after successful setup. Recover a lost password through the [administrator CLI](functional-requirements/fr/FR-020.md#ac-11).
 
 ## Assignment workflow
 Each assignment targets one group and uses one immutable revision of a Python exercise. Teachers can reuse the revision in separate assignments for other groups. A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
 [Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
 Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
 Before publication, the server checks the standard-library restriction and runtime availability and runs both test suites twice on the starter and twice on the reference solution in the offline verification environment. Both starter runs must reproduce the declared failures, including at least one visible failure. Both reference runs must pass.
+An accepted publication [continues after VS Code disconnects](functional-requirements/fr/FR-006.md#ac-22). The teacher can retrieve the outcome after reconnecting. A queued publication [keeps its files and position across VM restarts](functional-requirements/fr/FR-006.md#ac-23).
+A worker crash during validation or a validation container startup failure [ends publication without automatic retry](functional-requirements/fr/FR-006.md#ac-24).
 If preparation or validation fails, publication stops and VS Code explains the failure. The teacher can retry from the local project.
 Only teachers can publish revisions. Students access published exercises only through assignments to their groups.
 
@@ -89,18 +92,25 @@ This example is illustrative. The contract applies to every exercise.
 
 ## Submission verification
 
-Every server-verified attempt belongs to one assignment. Students can review their own attempts for each assignment.
+When solution edits are unsaved, VS Code offers [Save and submit or Cancel](functional-requirements/fr/FR-005.md#ac-03).
+A [submission](functional-requirements/fr/FR-012.md) contains 1–100 eligible Python files under `src/`, up to 256 KiB each and 1 MiB combined.
+The server [retains every accepted submission](functional-requirements/fr/FR-003.md#ac-36) with its attempt ID so an earlier result can be traced to the exact files submitted. [Storage grows](architecture/adr/ADR-004.md#submission-storage) with enrollment, assignments and attempts.
+A [future review](functional-requirements/fr/FR-015.md#possible-future-code-review) could run a linter or LLM on selected attempts without discarding the others.
+
+Every server-verified attempt belongs to one assignment. Students can [retrieve the files from any of their own attempts](functional-requirements/fr/FR-009.md#ac-05). The assigning teacher can [inspect the code for every attempt](functional-requirements/fr/FR-015.md#ac-10) on that assignment.
 Students can submit again to the same assignment once verification finishes and at least 10 seconds have elapsed since the server accepted their previous submission. They can still submit to other assignments, even those using the same revision.
-Teachers can omit the deadline. The server records every acceptance time and labels attempts as on time or late only when a deadline exists. Late submissions are accepted.
-Teachers review assignment attempts and export results as CSV. Grading takes place outside the Gym.
+Teachers can omit the deadline. The server records every acceptance time and labels attempts as on time or late only when a deadline exists. [Acceptance exactly at the deadline](functional-requirements/fr/FR-014.md#ac-01) is on time. Later submissions are accepted and marked late.
+The assigning teacher can download [one CSV for the whole group on one assignment](functional-requirements/fr/FR-015.md#ac-01) within the local instance. Every accepted attempt has one row. The [ten CSV fields](functional-requirements/fr/FR-015.md#csv-fields) identify the assignment, revision, student account and attempt, then report timing and verification results. The web application, VS Code and CSV share [eight status labels](functional-requirements/fr/FR-003.md#verification-status). Pending attempts show `Queued`, `Checking` or `Retrying` with blank counts. Grading takes place outside the Gym.
 Each VM queues accepted submissions in PostgreSQL alongside the attempts. Each VM runs one server-side check at a time across submissions, retries and [publication validation](functional-requirements/fr/FR-006.md#ac-17). Initial submission checks and publication requests start in [queue arrival order](functional-requirements/fr/FR-003.md#ac-34). Once [publication validation starts](functional-requirements/fr/FR-006.md#ac-18), other checks wait until all four runs finish or validation fails. Local validation in VS Code is independent. Each check runs in a fresh container without network access, using the shared runtime recorded at publication.
 The Gym ignores duplicate job deliveries during verification and after a result is saved.
-A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. The retry runs before other waiting submissions. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
+A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. Once the failed run stops, the [retry runs first](functional-requirements/fr/FR-003.md#ac-35). Waiting submissions and publications then resume in arrival order. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
 Visible and hidden tests share a 10-second limit starting when test execution begins. A run that exceeds it receives a final `Timed out` result with no automatic retry.
 Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-006.md#ac-15).
 A [confirmed memory-limit termination](functional-requirements/fr/FR-003.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
 If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-003.md#ac-27), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
-The student can leave the page and return to see the result.
+An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes. Students can also return later to see the result.
+[VS Code](functional-requirements/fr/FR-005.md#following-an-accepted-submission) links to the result in a brief notification when the student is editing another file. After reconnecting, it checks the original attempt ID automatically without resubmitting.
+If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-005.md#interrupted-submission), it checks whether that specific submission was accepted. Only confirmed nonacceptance prompts the student to submit again.
 Students checking an assigned repair locally run only the visible tests. The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal. The worker runs both visible and hidden tests. A submission passes only if both suites pass.
 
 Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-003.md#ac-29), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-003.md#ac-30) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-006.md#ac-13) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
@@ -115,16 +125,19 @@ Exercises can contain several Python modules and use only the standard library. 
 
 ## Accounts and groups
 
-Administrators use the CLI to create teacher accounts, reset passwords and deactivate accounts. Teachers manage their own groups and create assignments exclusively in the web application.
+Administrators use the CLI to create teacher accounts, reset passwords and deactivate or reactivate accounts. Teachers manage their own groups and create assignments exclusively in the web application.
 Teachers share one reusable code per group. Students register without email and sign in with a username and password.
 Signed-in students can join additional groups immediately by entering each group's active invitation code.
 A removed account can rejoin only with the group teacher’s explicit permission, even if the code changes.
-Students and teachers authorize the VS Code extension in the browser.
+Students and teachers [confirm a temporary pairing code from VS Code](functional-requirements/fr/FR-018.md#ac-01) in the browser. If the browser does not open, VS Code [shows a link](functional-requirements/fr/FR-018.md#ac-07). After [five minutes](functional-requirements/fr/FR-018.md#ac-03), the user can request a replacement for an expired code.
+Multiple installations can stay signed in. Users can [list and revoke individual extension sessions](functional-requirements/fr/FR-018.md#ac-05) in the web application.
+[Signing out in VS Code](functional-requirements/fr/FR-018.md#ac-04) ends only that session. A [password reset or deactivation](functional-requirements/fr/FR-017.md#ac-02) ends all browser and extension sessions for the account. Deactivation blocks new sign-ins while preserving the assigning teacher’s access to past submissions and results.
+[Reactivation](functional-requirements/fr/FR-017.md#ac-06) requires a fresh sign-in. Students regain access to their remaining groups. Teacher removals still apply.
 Names are self-reported. Local exports describe activity within one instance.
 
 ## Open decisions
 
-Isolation of submitted code, resource limits and cleanup remain open. See the [handoff](../handoff.md) for the next interview question.
+Isolation of submitted code, resource limits and cleanup remain open.
 
 ## Original product context
 
