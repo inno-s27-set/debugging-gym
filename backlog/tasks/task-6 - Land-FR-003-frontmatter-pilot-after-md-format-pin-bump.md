@@ -5,6 +5,7 @@ status: To Do
 assignee:
   - '@opencode'
 created_date: '2026-12-18T15:42:27Z'
+updated_date: '2026-12-18T15:46:54Z'
 labels:
   - docs
   - frontmatter
@@ -38,3 +39,9 @@ A pilot conversion of FR-003 was prototyped in a detached worktree: the agreed s
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Pilot findings (prototyped on FR-003 in a detached worktree, discarded after recording here): the agreed block-YAML schema parses cleanly (status, priority, status_note, components x3, traces_to x8) and offline lychee passes. nix fmt currently corrupts block frontmatter because the shared md-tools ESLint config does not enable @eslint/markdown frontmatter parsing, so sentences-per-line joins YAML lines; a flow-mapping variant instead trips markdown/no-missing-label-refs. That is why the course fix and pin bump come before landing the pilot on FR-003.
+<!-- SECTION:NOTES:END -->
