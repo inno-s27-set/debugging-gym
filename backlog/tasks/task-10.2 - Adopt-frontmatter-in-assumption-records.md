@@ -1,10 +1,11 @@
 ---
 id: TASK-10.2
 title: Adopt frontmatter in assumption records
-status: To Do
+status: Done
 assignee:
   - '@opencode'
 created_date: '2026-12-18T17:07:06Z'
+updated_date: '2026-12-18T17:11:05Z'
 labels:
   - docs
   - frontmatter
@@ -13,6 +14,10 @@ references:
   - docs/assumptions/README.md
   - docs/assumptions/asm
   - docs/functional-requirements/README.md
+modified_files:
+  - docs/assumptions/README.md
+  - docs/assumptions/asm/ASM-001.md
+  - docs/assumptions/asm/ASM-002.md
 parent_task_id: TASK-10
 priority: medium
 type: docs
@@ -27,16 +32,37 @@ ASM records carry only a bold Status header (Unverified). Replace it with YAML f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Both ASM records carry the frontmatter schema with no duplicated Status header in the body
-- [ ] #2 Assumptions README template describes field order, values and the successor rule, and its Active index Status column matches the frontmatter
-- [ ] #3 Body from the first heading is unchanged for every ASM record
-- [ ] #4 nix fmt passes without altering the frontmatter and offline lychee passes
+- [x] #1 Both ASM records carry the frontmatter schema with no duplicated Status header in the body
+- [x] #2 Assumptions README template describes field order, values and the successor rule, and its Active index Status column matches the frontmatter
+- [x] #3 Body from the first heading is unchanged for every ASM record
+- [x] #4 nix fmt passes without altering the frontmatter and offline lychee passes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are verified and subtasks completed.
-- [ ] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
-- [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
-- [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
+- [x] #1 All acceptance criteria are verified and subtasks completed.
+- [x] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
+- [x] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
+- [x] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Script the ASM conversion: frontmatter status (unverified lowercased from the bold header) before the title, successor only for inactive records (none today), body from the first heading unchanged
+2. Add a Record template section to docs/assumptions/README.md describing field order, status values and successor rule
+3. Lowercase the Active index Status values so they mirror the frontmatter; update maintenance prose to refer to frontmatter status
+4. Verify: yq parses every ASM frontmatter, body-from-first-heading diff against HEAD is empty, index matches frontmatter, nix fmt and offline lychee pass
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Converted both ASM records to frontmatter (status unverified x2; successor omitted, no inactive records). Added the Record template section and lowercased Active index Status values in docs/assumptions/README.md so they mirror the frontmatter; maintenance prose now refers to the frontmatter status and successor field. Evidence: yq parses every frontmatter block; script confirms body from the first ## heading is byte-identical to HEAD for both records, titles unchanged and no bold Status header remains; index-versus-frontmatter check matches both rows; nix fmt reports 0 changed on rerun; offline lychee 0 errors (557 links, exit 0); git diff --check clean. Pre-existing unrelated TODO.md modification left untouched.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Migrated both assumption records from bold Status headers to YAML frontmatter (status unverified, successor reserved for the Inactive index) and added a Record template section plus a mirroring lowercased Status column to the assumptions register. Verified: bodies from the first ## heading are byte-identical to before, yq parses every block, index matches frontmatter for both records, nix fmt clean, offline lychee 0 errors (557 links). No follow-ups for this subtask; pre-existing TODO.md modification untouched.
+<!-- SECTION:FINAL_SUMMARY:END -->
