@@ -27,6 +27,10 @@ Active requirements describe behavior in the current scope. Each record identifi
 | [FR-019](fr/FR-019.md) | Create an assignment for one group | Gym API, teacher web interface |
 | [FR-020](fr/FR-020.md) | Initialize lab data and offer optional examples | Local Gym instance, deployment script, administrator CLI |
 | [FR-021](fr/FR-021.md) | Schedule verification work on one VM | Gym API, verification worker |
+| [FR-022](fr/FR-022.md) | Give hidden-test feedback without disclosing details | Web application, VS Code extension, verification worker |
+| [FR-023](fr/FR-023.md) | End a check that exceeds a resource limit | Web application, VS Code extension, verification worker |
+| [FR-024](fr/FR-024.md) | Retry an infrastructure failure once and ignore duplicate deliveries | Web application, VS Code extension, verification worker |
+| [FR-025](fr/FR-025.md) | Report a verification error with a reference ID | Web application, VS Code extension, verification worker |
 
 ## Inactive
 

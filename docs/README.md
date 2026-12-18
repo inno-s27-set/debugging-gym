@@ -69,6 +69,10 @@ For environmental evidence, include the revision or observation date and the rel
 | [FR-019 · Create an assignment for one group](functional-requirements/fr/FR-019.md) | Can two groups use the same revision with separate deadlines and results? |
 | [FR-020 · Initialize lab data and offer optional examples](functional-requirements/fr/FR-020.md) | How can a learner try the workflow without manual setup? |
 | [FR-021 · Schedule verification work on one VM](functional-requirements/fr/FR-021.md) | In what order do submissions, retries and publication validation run on one VM, and what survives a restart? |
+| [FR-022 · Give hidden-test feedback without disclosing details](functional-requirements/fr/FR-022.md) | What does a student see for a failed hidden test, and what is withheld? |
+| [FR-023 · End a check that exceeds a resource limit](functional-requirements/fr/FR-023.md) | When does a run end as `Timed out` or `Memory limit exceeded` instead of `Passed` or `Failed`? |
+| [FR-024 · Retry an infrastructure failure once](functional-requirements/fr/FR-024.md) | Which failures retry once under the original attempt, and when are duplicate deliveries ignored? |
+| [FR-025 · Report a verification error](functional-requirements/fr/FR-025.md) | What does a student see when verification ends without a usable result? |
 | [QR-001 · Exercise correctness](quality-requirements/qr/QR-001.md) | How does an author know that a supplied exercise works? |
 | [QR-002 · Verify submissions without network access](quality-requirements/qr/QR-002.md) | Can both suites run with the shared runtime while external connections are blocked? |
 | [QR-003 · Run the Gym on every student VM](quality-requirements/qr/QR-003.md) | Can the whole class start and inspect individual instances within the available VM resources? |
@@ -112,14 +116,14 @@ The Gym ignores duplicate job deliveries during verification and after a result 
 A container startup failure or a worker crash before a result is saved triggers one automatic retry under the original attempt ID and acceptance time. Once the failed run stops, the [retry runs first](functional-requirements/fr/FR-021.md#ac-07). Waiting submissions and publications then resume in arrival order. Either failure during the retry ends the attempt with a verification error. Students see a short explanation and a reference ID for reporting the problem.
 Visible and hidden tests share a 10-second limit starting when test execution begins. A run that exceeds it receives a final `Timed out` result with no automatic retry.
 Each server validation run and submission check uses [one course-wide memory limit](functional-requirements/fr/FR-006.md#ac-15).
-A [confirmed memory-limit termination](functional-requirements/fr/FR-003.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
-If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-003.md#ac-27), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
+A [confirmed memory-limit termination](functional-requirements/fr/FR-023.md#memory-limit) ends the attempt with `Memory limit exceeded`, no counts and no retry.
+If the runner exits for an unknown reason before the limit [without a usable report](functional-requirements/fr/FR-025.md#ac-03), the Gym reports `Verification error` with an explanation and reference ID, omits counts and does not retry.
 An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes. Students can also return later to see the result.
 [VS Code](functional-requirements/fr/FR-005.md#following-an-accepted-submission) links to the result in a brief notification when the student is editing another file. After reconnecting, it checks the original attempt ID automatically without resubmitting.
 If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-005.md#interrupted-submission), it checks whether that specific submission was accepted. Only confirmed nonacceptance prompts the student to submit again.
 Students checking an assigned repair locally run only the visible tests. The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal. The worker runs both visible and hidden tests. A submission passes only if both suites pass.
 
-Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-003.md#ac-29), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-003.md#ac-30) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-006.md#ac-13) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
+Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”. A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass. Students see “Skipped” without the reason. Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-006.md#ac-13) of all labels. The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
 
 ## Local exercise creation
 
