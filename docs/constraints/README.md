@@ -15,22 +15,29 @@ See [assumptions](../assumptions/README.md) for claims about the environment and
 | [CON-005](con/CON-005.md) | Build the checked-out revision on the VM |
 | [CON-006](con/CON-006.md) | Bundle fixed service images |
 | [CON-007](con/CON-007.md) | Share VM resources across services and tools |
-| [CON-008](con/CON-008.md) | Initialize lab data in one transaction |
+| [CON-008](con/CON-008.md) | Use separate transactions for lab data and optional examples |
 | [CON-009](con/CON-009.md) | Run each submission in a fresh offline container |
-| [CON-010](con/CON-010.md) | Serialize server-side checks on each VM |
-| [CON-011](con/CON-011.md) | Separate execution time from the submission cooldown |
-| [CON-012](con/CON-012.md) | Allow tests and solutions to share an interpreter |
-| [CON-013](con/CON-013.md) | Review hidden test labels before publication |
-| [CON-014](con/CON-014.md) | Handle unexplained runner exits without retrying |
-| [CON-015](con/CON-015.md) | Distinguish hidden assertion failures from unexpected exceptions |
-| [CON-016](con/CON-016.md) | Count skipped tests and prevent a pass |
-| [CON-017](con/CON-017.md) | Report confirmed memory limit violations |
+| [CON-011](con/CON-011.md) | Limit both submission suites to 10 seconds total |
 | [CON-018](con/CON-018.md) | Apply one memory limit to all exercises |
-| [CON-019](con/CON-019.md) | Schedule initial checks in arrival order and retry interrupted submissions first |
-| [CON-020](con/CON-020.md) | Preserve queued publications and require manual retry after validation failure |
-| [CON-021](con/CON-021.md) | Require a nonempty submission and limit source files |
-| [CON-024](con/CON-024.md) | Retain the files for every accepted submission |
-| [CON-025](con/CON-025.md) | Authorize and revoke VS Code sessions individually |
+
+## Reclassified
+
+These IDs still resolve for earlier references. The linked requirements and decisions remain in force.
+
+| Former ID | Topic | Current records |
+| --- | --- | --- |
+| [CON-010](con/CON-010.md) | Queue storage and concurrency | [ADR-004](../architecture/adr/ADR-004.md), [FR-003](../functional-requirements/fr/FR-003.md), [FR-006](../functional-requirements/fr/FR-006.md) |
+| [CON-012](con/CON-012.md) | Shared interpreter and its risks | [ADR-005](../architecture/adr/ADR-005.md) |
+| [CON-013](con/CON-013.md) | Hidden label review | [FR-006](../functional-requirements/fr/FR-006.md), [FR-003](../functional-requirements/fr/FR-003.md) |
+| [CON-014](con/CON-014.md) | Unexplained runner exits | [FR-003](../functional-requirements/fr/FR-003.md) |
+| [CON-015](con/CON-015.md) | Hidden failure categories | [FR-003](../functional-requirements/fr/FR-003.md) |
+| [CON-016](con/CON-016.md) | Skipped tests | [FR-003](../functional-requirements/fr/FR-003.md), [QR-001](../quality-requirements/qr/QR-001.md) |
+| [CON-017](con/CON-017.md) | Memory limit violations | [FR-003](../functional-requirements/fr/FR-003.md) |
+| [CON-019](con/CON-019.md) | Queue order and retry priority | [FR-003](../functional-requirements/fr/FR-003.md), [FR-006](../functional-requirements/fr/FR-006.md) |
+| [CON-020](con/CON-020.md) | Publication recovery | [FR-006](../functional-requirements/fr/FR-006.md) |
+| [CON-021](con/CON-021.md) | Submission file limits | [FR-012](../functional-requirements/fr/FR-012.md) |
+| [CON-024](con/CON-024.md) | Submission retention and access | [FR-003](../functional-requirements/fr/FR-003.md), [FR-009](../functional-requirements/fr/FR-009.md), [FR-015](../functional-requirements/fr/FR-015.md), [FR-017](../functional-requirements/fr/FR-017.md) |
+| [CON-025](con/CON-025.md) | Session approval and revocation | [FR-018](../functional-requirements/fr/FR-018.md), [FR-017](../functional-requirements/fr/FR-017.md) |
 
 ## Inactive
 
@@ -40,6 +47,14 @@ See [assumptions](../assumptions/README.md) for claims about the environment and
 | [CON-023](con/CON-023.md) | Retain at least the latest submission per student and assignment | Earlier attempts must remain reviewable | [CON-024](con/CON-024.md) |
 
 ## How to maintain the register
+
+Record a constraint when the course or operating environment limits the available designs. Agreement alone does not determine the record type.
+
+- Describe what the Gym must do in a [functional requirement](../functional-requirements/README.md), including rejection, timing and recovery rules.
+- Describe how well it must work in a [quality requirement](../quality-requirements/README.md).
+- Explain a chosen solution and its tradeoffs in an [architecture decision](../architecture/README.md).
+
+For example, [CON-018](con/CON-018.md) imposes one memory budget across exercises. [FR-003](../functional-requirements/fr/FR-003.md#ac-31) specifies what students see when a check exceeds it.
 
 Give each constraint a stable `CON-NNN` ID, create `con/CON-NNN.md` and link it in the Active table.
 Record its status, scope, source and design consequence.
