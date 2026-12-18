@@ -7,24 +7,59 @@ See [assumptions](../assumptions/README.md) for claims about the environment and
 
 ## Active
 
-| CON                       | Title                                                        |
-| ------------------------- | ------------------------------------------------------------ |
-| [CON-001](con/CON-001.md) | Complete required work without an AI agent                   |
-| [CON-002](con/CON-002.md) | Run an independent instance for each learner                 |
-| [CON-003](con/CON-003.md) | Account for VM administrator access                          |
-| [CON-004](con/CON-004.md) | Use the course-provided Python runtime                       |
-| [CON-005](con/CON-005.md) | Build the checked-out revision on the VM                     |
-| [CON-006](con/CON-006.md) | Bundle fixed service images                                  |
-| [CON-007](con/CON-007.md) | Share VM resources across services and tools                 |
-| [CON-008](con/CON-008.md) | Use separate transactions for lab data and optional examples |
-| [CON-009](con/CON-009.md) | Run each submission in a fresh offline container             |
-| [CON-011](con/CON-011.md) | Limit both submission suites to 10 seconds total             |
-| [CON-018](con/CON-018.md) | Apply one memory limit to all exercises                      |
+Status mirrors each record's frontmatter.
+
+| CON                       | Title                                                        | Status      |
+| ------------------------- | ------------------------------------------------------------ | ----------- |
+| [CON-001](con/CON-001.md) | Complete required work without an AI agent                   | accepted    |
+| [CON-002](con/CON-002.md) | Run an independent instance for each learner                 | accepted    |
+| [CON-003](con/CON-003.md) | Account for VM administrator access                          | environment |
+| [CON-004](con/CON-004.md) | Use the course-provided Python runtime                       | accepted    |
+| [CON-005](con/CON-005.md) | Build the checked-out revision on the VM                     | accepted    |
+| [CON-006](con/CON-006.md) | Bundle fixed service images                                  | accepted    |
+| [CON-007](con/CON-007.md) | Share VM resources across services and tools                 | environment |
+| [CON-008](con/CON-008.md) | Use separate transactions for lab data and optional examples | accepted    |
+| [CON-009](con/CON-009.md) | Run each submission in a fresh offline container             | accepted    |
+| [CON-011](con/CON-011.md) | Limit both submission suites to 10 seconds total             | accepted    |
+| [CON-018](con/CON-018.md) | Apply one memory limit to all exercises                      | accepted    |
 
 ## Inactive
 
 | CON | Title | Reason | Successor |
 | --- | ----- | ------ | --------- |
+
+## Record template
+
+Copy this skeleton for a new constraint.
+Header fields live in YAML frontmatter before the title, in this order:
+
+```markdown
+---
+status: accepted
+successor:
+  - "[<Successor CON>](<relative path>)"
+---
+
+# CON-NNN · <Title>
+
+## Constraint
+
+<What the environment or course commitment requires>
+
+## Design consequence
+
+<How the constraint limits or shapes the design>
+```
+
+- Frontmatter fields come first, before the title, in exactly this order: `status`, `successor`.
+  Omit optional fields rather than leaving them empty.
+- **status** is `accepted` or `environment`, so the adopted limits can be read from the frontmatter.
+  `accepted` means the Gym has adopted this limit for the stated scope.
+  `environment` describes conditions to verify when a VM profile or lab changes.
+- **successor** lists the replacing records as quoted Markdown-link strings and is required exactly when the record is in the Inactive index.
+  The record body explains why it no longer applies.
+- Header fields live in frontmatter, not in a bold header list in the body.
+  Converting a header to frontmatter must not change the record's normative content.
 
 ## How to maintain the register
 
@@ -38,11 +73,8 @@ Record an uncertain claim that needs evidence in the [assumptions register](../a
 For example, [CON-018](con/CON-018.md) imposes one memory budget across exercises.
 What students see when a check exceeds it belongs in a functional requirement.
 
-Give each constraint a stable `CON-NNN` ID, create `con/CON-NNN.md` and link it in the Active table.
-Record its status, scope, source and design consequence.
-
-- **Accepted** means the Gym has adopted this limit for the stated scope.
-- **Environment** describes conditions to verify when a VM profile or lab changes.
+Give each constraint a stable `CON-NNN` ID, create `con/CON-NNN.md` from the template above and link it in the Active table.
+Record its scope, source and design consequence in the body.
 
 Keep proposals in the relevant requirement or architecture record until decided.
-When a constraint no longer applies, keep its record and ID, move its row to **Inactive**, explain why and link any successor.
+When a constraint no longer applies, keep its record and ID, move its row to **Inactive**, explain why in the body and list any successor in the frontmatter `successor` field.
