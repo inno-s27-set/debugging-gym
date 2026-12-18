@@ -23,7 +23,7 @@ The command [rolls back incomplete setup](functional-requirements/fr/FR-020.md#a
 Each assignment targets one group and uses one immutable revision of a Python exercise. Teachers can reuse the revision in separate assignments for other groups. A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
 [Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
 Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
-Before publication, the server checks the standard-library restriction and runtime availability and runs both test suites twice on the starter and twice on the reference solution in the offline verification environment. Both starter runs must reproduce the declared failures, including at least one visible failure. Both reference runs must pass.
+Before publication, the server checks that the dependency files match the course runtime and that the runtime is available and runs both test suites twice on the starter and twice on the reference solution in the offline verification environment. Both starter runs must reproduce the declared failures, including at least one visible failure. Both reference runs must pass.
 An accepted publication [continues after VS Code disconnects](functional-requirements/fr/FR-006.md#ac-22). The teacher can retrieve the outcome after reconnecting. A queued publication [keeps its files and position across VM restarts](functional-requirements/fr/FR-006.md#ac-23).
 A worker crash during validation or a validation container startup failure [ends publication without automatic retry](functional-requirements/fr/FR-006.md#ac-24).
 If preparation or validation fails, publication stops and VS Code explains the failure. The teacher can retry from the local project.
@@ -126,7 +126,7 @@ Students and teachers can use the exercise template manually or with their own c
 Local checks require no assignment and create no submission history.
 The Gym provides the specification, agent instructions and local validator. During authoring, the local validator runs both suites twice on the starter and twice on the reference solution, just as the server does before publication. Only teachers can publish exercises.
 
-Exercises can contain several Python modules and use only the standard library. Both suites use `unittest`. Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
+Exercises can contain several Python modules and use third-party packages pinned by the course. Both suites use `unittest`. Each revision supplies `pyproject.toml` and `uv.lock` for a project-specific virtual environment.
 
 ## Accounts and groups
 

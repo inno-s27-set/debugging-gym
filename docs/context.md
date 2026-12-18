@@ -20,7 +20,7 @@ Filtering out Y leaves three attempts for X. If the dashboard still shows three 
 
 These are different kinds of work. A **Gym exercise** is a Python project assigned inside the application.
 A **SET lab** is a course activity that can change the application, its deployment or its data.
-The standard-library restriction applies to exercise code and tests. The Gym itself uses services such as PostgreSQL.
+The course runtime restriction applies to exercise code and tests. The Gym itself uses services such as PostgreSQL.
 
 ## Who operates the system
 

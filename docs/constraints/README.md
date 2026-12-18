@@ -11,7 +11,7 @@ See [assumptions](../assumptions/README.md) for claims about the environment and
 | [CON-001](con/CON-001.md) | Complete required work without an AI agent |
 | [CON-002](con/CON-002.md) | Run an independent instance for each learner |
 | [CON-003](con/CON-003.md) | Account for VM administrator access |
-| [CON-004](con/CON-004.md) | Use only project modules and the Python standard library |
+| [CON-004](con/CON-004.md) | Use the course-provided Python runtime |
 | [CON-005](con/CON-005.md) | Build the checked-out revision on the VM |
 | [CON-006](con/CON-006.md) | Bundle fixed service images |
 | [CON-007](con/CON-007.md) | Share VM resources across services and tools |
