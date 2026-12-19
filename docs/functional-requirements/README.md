@@ -204,6 +204,8 @@ Status and priority mirror each record's frontmatter.
 | [FR-084](fr/FR-084.md) | Browse assignment attempts by learner                 | accepted | should   | Gym API, instructor web interface                                                      | How can an instructor follow one learner’s submissions in assignment history?                          |
 | [FR-085](fr/FR-085.md) | Refresh assignment history                            | accepted | should   | Gym API, instructor web interface                                                      | When does assignment history refresh and which learner stays selected?                                 |
 | [FR-086](fr/FR-086.md) | Load assignment history and explain empty results     | accepted | should   | Gym API, instructor web interface                                                      | How does the instructor distinguish a failed load, an empty group and no submissions?                  |
+| [FR-087](fr/FR-087.md) | Navigate files in a submission comparison             | accepted | should   | instructor web interface                                                               | Can an instructor find changed files including empty and removed modules?                              |
+| [FR-088](fr/FR-088.md) | Resume an instructor’s submission review              | accepted | should   | Gym API, instructor web interface                                                      | Can the instructor resume an attempt without exposing files after an account change?                   |
 
 ## Inactive
 

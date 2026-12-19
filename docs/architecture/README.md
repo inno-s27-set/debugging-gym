@@ -15,6 +15,7 @@ Status mirrors each record's frontmatter.
 | [ADR-004](adr/ADR-004.md) | Store verification jobs in PostgreSQL                     | mixed    | How can students inspect pending jobs and recover them after restart?                     |
 | [ADR-005](adr/ADR-005.md) | Run tests with the solution and restrict result data      | mixed    | How can the worker report failures without forwarding arbitrary text from submitted code? |
 | [ADR-006](adr/ADR-006.md) | Use cookies for browser sessions                          | mixed    | Which session choices apply to the browser and which remain open for VS Code?             |
+| [ADR-007](adr/ADR-007.md) | Use Monaco for read-only submission review                | proposed | Can Monaco support instructor review with its standard controls on a course VM?           |
 
 ## Inactive
 
