@@ -193,6 +193,7 @@ Status and priority mirror each record's frontmatter.
 | [FR-073](fr/FR-073.md) | Retrieve files from an earlier attempt                | accepted | must     | Gym API                                                                                | Which files can the learner recover by attempt ID?                                                     |
 | [FR-074](fr/FR-074.md) | Check exercise structure locally                      | accepted | should   | local validator                                                                        | Can authors find missing files and metadata without executing code?                                    |
 | [FR-075](fr/FR-075.md) | Run exercise validation locally                       | accepted | should   | local validator                                                                        | How are failures and inconsistent runs reported to the author?                                         |
+| [FR-076](fr/FR-076.md) | Select files for a solution snapshot                  | accepted | must     | VS Code workspace extension, Gym API                                                   | Which saved files reach verification?                                                                  |
 
 ## Inactive
 
