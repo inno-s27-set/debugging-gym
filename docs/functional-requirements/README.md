@@ -186,6 +186,8 @@ Status and priority mirror each record's frontmatter.
 | [FR-066](fr/FR-066.md) | Reset a password through the CLI                      | accepted | should   | Administrator CLI, account management use cases                                        | How does an account holder recover access without email?                                               |
 | [FR-067](fr/FR-067.md) | Deactivate or reactivate an account through the CLI   | accepted | should   | Administrator CLI, account management use cases                                        | What access survives deactivation and reactivation?                                                    |
 | [FR-068](fr/FR-068.md) | Join another group                                    | accepted | must     | Gym API, web application                                                               | How can a learner add a group to an existing account?                                                  |
+| [FR-069](fr/FR-069.md) | Display acceptance times                              | accepted | should   | learner and instructor views                                                           | How precisely do both clients show when the server accepted an attempt?                                |
+| [FR-070](fr/FR-070.md) | Display deadlines in the browser                      | accepted | should   | learner and instructor views                                                           | Which local time does a viewer see for a deadline?                                                     |
 
 ## Inactive
 
