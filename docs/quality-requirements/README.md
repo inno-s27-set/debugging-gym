@@ -3,15 +3,26 @@
 Active scenarios describe the qualities the Gym needs.
 Each record explains how to check them and which checks are still proposed.
 
+## Quality model
+
+Use the [ISO/IEC 25010:2023 product quality model](https://iso25000.com/en/iso-25000-standards/iso-25010) to classify each scenario.
+Choose the characteristic and sub-characteristic that describe what the response measure checks.
+When a scenario supports a teaching goal, explain it in `teaching_goal`.
+
+For example, [QR-005](qr/QR-005.md) checks analysability under maintainability.
+A student must identify why the Gym marked an on-time submission as late and reproduce the error in a focused test.
+
 ## Active
 
 Status mirrors each record's frontmatter.
 
-| QR                     | Title                                     | Status   | Characteristic                 |
-| ---------------------- | ----------------------------------------- | -------- | ------------------------------ |
-| [QR-001](qr/QR-001.md) | Exercise correctness                      | accepted | Functional suitability         |
-| [QR-002](qr/QR-002.md) | Verify submissions without network access | mixed    | Security                       |
-| [QR-003](qr/QR-003.md) | Run the Gym on every student VM           | mixed    | Deployability and resource use |
+| QR                     | Title                                     | Status   | Characteristic         | Sub-characteristic     |
+| ---------------------- | ----------------------------------------- | -------- | ---------------------- | ---------------------- |
+| [QR-001](qr/QR-001.md) | Exercise correctness                      | accepted | Functional suitability | Functional correctness |
+| [QR-002](qr/QR-002.md) | Verify submissions without network access | mixed    | Security               | Resistance             |
+| [QR-003](qr/QR-003.md) | Run the Gym on every student VM           | mixed    | Flexibility            | Installability         |
+| [QR-004](qr/QR-004.md) | Fit verification within VM memory         | accepted | Performance efficiency | Resource utilization   |
+| [QR-005](qr/QR-005.md) | Trace an incorrect verdict to a Gym rule  | accepted | Maintainability        | Analysability          |
 
 ## Inactive
 
@@ -29,7 +40,7 @@ status: mixed
 status_note: >-
   <Accepted or proposed parts, when the status does not cover the whole record>
 characteristic: <Characteristic>
-sub_characteristic: <Sub-characteristic, when applicable>
+sub_characteristic: <Sub-characteristic>
 business_importance: >-
   <Business importance>
 technical_risk: >-
@@ -55,14 +66,15 @@ successor:
 
 - Frontmatter fields come first, before the title, in exactly this order: `status`, `status_note`, `characteristic`, `sub_characteristic`, `business_importance`, `technical_risk`, `teaching_goal`, `traces_to`, `successor`.
   Omit optional fields rather than leaving them empty.
-  `sub_characteristic`, `business_importance`, `technical_risk`, `teaching_goal` and `traces_to` appear only when the record carries them, and `status_note` and `successor` follow the conditions below.
+  `business_importance`, `technical_risk`, `teaching_goal` and `traces_to` appear only when the record carries them, and `status_note` and `successor` follow the conditions below.
 - **status** is `accepted`, `proposed`, `mixed` or `superseded`, so the accepted baseline can be read from the frontmatter.
   Use `mixed` when accepted and proposed parts coexist in this record.
 - **status_note** is a folded string (`>-`) required whenever the status does not cover the whole record: always for `mixed` records, and for `accepted` or `proposed` records whose scope is qualified.
   It enumerates the accepted and proposed parts, using Markdown links instead of bare identifiers.
   Omit it when the status covers the whole record without qualification.
-- **characteristic** names the quality characteristic the record describes, as a plain string.
-- **sub_characteristic** names its sub-characteristic when one applies, as a plain string.
+- **characteristic** and **sub_characteristic** are required plain strings.
+  Use one characteristic and one of its sub-characteristics from the [quality model](#quality-model).
+  Copy both names into the active index.
 - **business_importance**, **technical_risk** and **teaching_goal** are folded strings (`>-`).
   Keep their prose verbatim in the frontmatter rather than restating it in the body.
 - **traces_to** lists related requirements, constraints and ADRs as quoted Markdown-link strings.
