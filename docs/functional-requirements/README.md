@@ -128,12 +128,12 @@ Status and priority mirror each record's frontmatter.
 | [FR-011](fr/FR-011.md) | Prepare a multi-file Python exercise                                 | accepted | must     | VS Code workspace extension, local validator, publication service, verification worker |
 | [FR-012](fr/FR-012.md) | Limit solution uploads                                               | accepted | must     | VS Code workspace extension, Gym API                                                   |
 | [FR-013](fr/FR-013.md) | Allow repeated submissions with a cooldown                           | accepted | should   | Gym API, VS Code workspace extension                                                   |
-| [FR-014](fr/FR-014.md) | Make deadlines optional and accept late submissions                  | accepted | should   | Gym API, student and teacher views                                                     |
-| [FR-015](fr/FR-015.md) | Export assignment results as CSV                                     | accepted | should   | Gym API, teacher web interface                                                         |
+| [FR-014](fr/FR-014.md) | Make deadlines optional and accept late submissions                  | accepted | should   | Gym API, student and instructor views                                                  |
+| [FR-015](fr/FR-015.md) | Export assignment results as CSV                                     | accepted | should   | Gym API, instructor web interface                                                      |
 | [FR-016](fr/FR-016.md) | Register and join a group without email                              | accepted | must     | Gym API, web application, administrator CLI                                            |
 | [FR-017](fr/FR-017.md) | Administer accounts through the CLI                                  | accepted | should   | Administrator CLI, account management use cases                                        |
 | [FR-018](fr/FR-018.md) | Sign in to VS Code through the browser                               | accepted | must     | VS Code extension, Gym web application, Gym API                                        |
-| [FR-019](fr/FR-019.md) | Create an assignment for one group                                   | accepted | must     | Gym API, teacher web interface                                                         |
+| [FR-019](fr/FR-019.md) | Create an assignment for one group                                   | accepted | must     | Gym API, instructor web interface                                                      |
 | [FR-020](fr/FR-020.md) | Initialize lab data on first deployment                              | accepted | must     | Local Gym instance, deployment script, administrator CLI                               |
 | [FR-021](fr/FR-021.md) | Schedule verification work on one VM                                 | accepted | must     | Gym API, verification worker                                                           |
 | [FR-022](fr/FR-022.md) | Give hidden-test feedback without disclosing details                 | accepted | must     | Web application, VS Code extension, verification worker                                |
@@ -143,7 +143,7 @@ Status and priority mirror each record's frontmatter.
 | [FR-026](fr/FR-026.md) | Confirm hidden-test labels before publication                        | accepted | must     | VS Code workspace extension, Gym API                                                   |
 | [FR-027](fr/FR-027.md) | Validate an exercise before publication                              | accepted | must     | VS Code workspace extension, local validator, Gym API, verification worker             |
 | [FR-028](fr/FR-028.md) | Offer optional sample data with `./lab seed`                         | accepted | could    | Deployment script, administrator CLI                                                   |
-| [FR-029](fr/FR-029.md) | Inspect submitted files for an assignment                            | accepted | should   | Gym API, teacher web interface                                                         |
+| [FR-029](fr/FR-029.md) | Inspect submitted files for an assignment                            | accepted | should   | Gym API, instructor web interface                                                      |
 | [FR-030](fr/FR-030.md) | Recover an interrupted submission and follow its attempt             | accepted | should   | VS Code workspace extension, Gym API                                                   |
 | [FR-031](fr/FR-031.md) | Manage invitation codes and removals                                 | accepted | should   | Gym API, web application                                                               |
 

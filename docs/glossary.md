@@ -4,11 +4,22 @@ This glossary covers Debugging Gym’s roles, the work people create and the act
 Give each term its own section and link to the requirement that defines its behavior.
 Explain SET-specific terms in the [project context](context.md).
 
+## Roles
+
+### Instructor
+
+An instructor [assigns exercises](functional-requirements/fr/FR-019.md) to groups of students.
+Instructors can also [publish exercises](functional-requirements/fr/FR-006.md) and [review submissions](functional-requirements/fr/FR-029.md).
+
+### Student
+
+A student solves assigned exercises by [debugging the starter code](functional-requirements/fr/FR-004.md) and [submitting a repair](functional-requirements/fr/FR-005.md).
+
 ## From exercise to assignment
 
 ### Exercise
 
-A Python problem that a teacher can [publish](functional-requirements/fr/FR-006.md) and reuse.
+A Python problem that an instructor can [publish](functional-requirements/fr/FR-006.md) and reuse.
 In the [counting exercise](README.md#example-used-in-the-criteria), students repair a program that counts submissions when it should count distinct students.
 
 ### Starter
@@ -17,7 +28,7 @@ The [code students download](functional-requirements/fr/FR-004.md#ac-01) to repa
 
 ### Reference solution
 
-The teacher’s working implementation of the exercise, used to [check both test suites](functional-requirements/fr/FR-027.md).
+The instructor’s working implementation of the exercise, used to [check both test suites](functional-requirements/fr/FR-027.md).
 
 ### Validation
 
@@ -27,16 +38,16 @@ During [validation](functional-requirements/fr/FR-027.md), the Gym checks that t
 
 A [fixed version of an exercise](functional-requirements/fr/FR-007.md) created by a successful publication.
 It includes the instructions, starter, reference solution, tests and runtime identity.
-If the teacher adds a test and publishes revision 2, assignments using revision 1 keep their original tests.
+If the instructor adds a test and publishes revision 2, assignments using revision 1 keep their original tests.
 
 ### Group
 
-A [set of students](functional-requirements/fr/FR-016.md) a teacher can assign work to.
+A [set of students](functional-requirements/fr/FR-016.md) an instructor can assign work to.
 A student can belong to several groups.
 
 ### Assignment
 
-A teacher’s [choice of one published revision for one group](functional-requirements/fr/FR-019.md), optionally with a deadline.
+An instructor’s [choice of one published revision for one group](functional-requirements/fr/FR-019.md), optionally with a deadline.
 Assigning the same revision of the counting exercise to two groups creates two assignments, each with its own history and results.
 
 ### Working copy

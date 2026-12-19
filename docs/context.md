@@ -8,7 +8,7 @@ The [course constraints](constraints/con/CON-001.md) require a learner to be abl
 ## Two ways to use the Gym
 
 **Debug a small program.**
-A teacher asks how many distinct students submitted work.
+An instructor asks how many distinct students submitted work.
 Ana submitted twice and Ben once.
 The starter returns three.
 A learner can trace the count in VS Code and try a repair that collapses adjacent duplicates.
@@ -16,7 +16,7 @@ The [example tests](README.md#example-used-in-the-criteria) show why changing th
 A useful explanation identifies what the repair assumed about the order of submissions.
 
 **Investigate the application itself.**
-The same counting mistake could appear on a teacher’s dashboard.
+The same counting mistake could appear on an instructor’s dashboard.
 A learner can compare stored attempts in PostgreSQL with a query result, inspect the service in the debugger, deploy a change and check the dashboard again.
 In the week 7 example, a query for exercise X also returns a submission for Y.
 Filtering out Y leaves three attempts for X.
@@ -32,11 +32,10 @@ The Gym itself uses services such as PostgreSQL.
 ## Who operates the system
 
 Each learner runs a complete, independent Gym on a course VM.
-The same person can administer accounts from the CLI, publish an exercise as a teacher, assign it through the web app, then sign in as a student to reproduce and submit a repair.
+The same person can administer accounts from the CLI, publish an exercise as an instructor, assign it through the web app, then sign in as a student to reproduce and submit a repair.
 The application enforces each role’s permissions.
-In SET, an **instructor** is a university staff member responsible for teaching the course.
-A **teacher** is a Gym account role that a learner can use on their own instance.
-The [trust placed in course instructors](assumptions/asm/ASM-003.md) depends on knowing where an exercise came from.
+The [instructor role](glossary.md#instructor) grants permission to publish exercises on that instance.
+Students still need to [trust the source of the exercise](assumptions/asm/ASM-003.md).
 The learner also controls the VM and can inspect its database and files.
 
 That control makes experiments possible.
