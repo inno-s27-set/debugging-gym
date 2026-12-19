@@ -11,7 +11,7 @@ Each student can try all three Gym roles on their [own instance](context.md#who-
 
 ### Administrator
 
-An administrator [manages accounts through the CLI](functional-requirements/fr/FR-017.md).
+An administrator uses the CLI to [create instructors](functional-requirements/fr/FR-017.md), [reset passwords](functional-requirements/fr/FR-066.md) and [deactivate or reactivate accounts](functional-requirements/fr/FR-067.md).
 
 ### Instructor
 
