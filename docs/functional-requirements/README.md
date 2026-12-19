@@ -188,6 +188,7 @@ Status and priority mirror each record's frontmatter.
 | [FR-068](fr/FR-068.md) | Join another group                                    | accepted | must     | Gym API, web application                                                               | How can a learner add a group to an existing account?                                                  |
 | [FR-069](fr/FR-069.md) | Display acceptance times                              | accepted | should   | learner and instructor views                                                           | How precisely do both clients show when the server accepted an attempt?                                |
 | [FR-070](fr/FR-070.md) | Display deadlines in the browser                      | accepted | should   | learner and instructor views                                                           | Which local time does a viewer see for a deadline?                                                     |
+| [FR-071](fr/FR-071.md) | Enter an assignment deadline                          | accepted | must     | instructor web interface                                                               | How does the form handle skipped or repeated local times?                                              |
 
 ## Inactive
 

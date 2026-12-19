@@ -29,7 +29,7 @@ If validation fails, the instructor corrects the local project and tries again.
 
 ## Assign an exercise
 
-In the web application, the instructor [selects a published revision and a group](functional-requirements/fr/FR-019.md), then optionally sets a [deadline](functional-requirements/fr/FR-014.md).
+In the web application, the instructor [selects a published revision and a group](functional-requirements/fr/FR-019.md), then optionally sets a [deadline](functional-requirements/fr/FR-071.md).
 Group members can now open the exercise.
 Publishing a correction later [leaves the existing assignment unchanged](functional-requirements/fr/FR-007.md).
 
