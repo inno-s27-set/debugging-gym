@@ -16,7 +16,7 @@ Sign in as the sample learner and [investigate the counting defect](#investigate
 
 The administrator [creates an instructor account](functional-requirements/fr/FR-017.md) through the CLI.
 The instructor creates a group in the web application and shares its [invitation code](functional-requirements/fr/FR-031.md).
-Learners use the code to [register or join with an existing account](functional-requirements/fr/FR-016.md).
+Learners use the code to [register](functional-requirements/fr/FR-016.md) or [join with an existing account](functional-requirements/fr/FR-068.md).
 
 ## Author and publish an exercise
 
