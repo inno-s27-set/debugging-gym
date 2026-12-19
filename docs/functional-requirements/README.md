@@ -196,6 +196,7 @@ Status and priority mirror each record's frontmatter.
 | [FR-076](fr/FR-076.md) | Select files for a solution snapshot                  | accepted | must     | VS Code workspace extension, Gym API                                                   | Which saved files reach verification?                                                                  |
 | [FR-077](fr/FR-077.md) | Report confirmed memory limit termination             | accepted | must     | Web application, VS Code extension, verification worker                                | What distinguishes a memory termination from an incomplete report?                                     |
 | [FR-078](fr/FR-078.md) | Enforce workspace trust                               | accepted | must     | VS Code workspace extension                                                            | What can learners inspect before trusting an exercise?                                                 |
+| [FR-079](fr/FR-079.md) | Refresh an open attempt                               | accepted | must     | Web application, VS Code extension                                                     | When does a learner’s view stop updating?                                                              |
 
 ## Inactive
 
