@@ -16,7 +16,7 @@ An administrator [manages accounts through the CLI](functional-requirements/fr/F
 ### Instructor
 
 An instructor [assigns exercises](functional-requirements/fr/FR-019.md) to groups of learners.
-Instructors can also [publish exercises](functional-requirements/fr/FR-006.md) and [review submissions](functional-requirements/fr/FR-029.md).
+Instructors can also [publish exercises](functional-requirements/fr/FR-065.md) and [review submissions](functional-requirements/fr/FR-029.md).
 
 ### Learner
 
@@ -26,7 +26,7 @@ A learner solves assigned exercises by [debugging the starter code](functional-r
 
 ### Exercise
 
-A Python problem that an instructor can [publish](functional-requirements/fr/FR-006.md) and reuse.
+A Python problem that an instructor can [publish](functional-requirements/fr/FR-065.md) and reuse.
 In the [counting exercise](example.md), learners repair a program that counts submissions when it should count distinct learners.
 
 ### Starter

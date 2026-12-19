@@ -24,7 +24,7 @@ The instructor [connects VS Code to the Gym](functional-requirements/fr/FR-018.m
 In VS Code, they [create a project from the template](functional-requirements/fr/FR-006.md), write the faulty starter and a reference solution, and prepare visible and hidden tests.
 
 The instructor [validates the exercise](functional-requirements/fr/FR-027.md) locally and [reviews the feedback labels](functional-requirements/fr/FR-026.md) learners will see.
-When the instructor publishes, the server validates the exercise again.
+When the instructor [publishes](functional-requirements/fr/FR-065.md#behavior), the server validates the exercise again.
 If validation fails, the instructor corrects the local project and tries again.
 
 ## Assign an exercise
