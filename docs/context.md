@@ -12,7 +12,7 @@ An instructor asks how many distinct learners submitted work.
 Ana submitted twice and Ben once.
 The starter returns three.
 A learner can trace the count in VS Code and try a repair that collapses adjacent duplicates.
-The [example tests](README.md#example-used-in-the-criteria) show why changing the order to Ana, Ben, Ana matters.
+The [example tests](example.md) show why changing the order to Ana, Ben, Ana matters.
 A useful explanation identifies what the repair assumed about the order of submissions.
 
 **Investigate the application itself.**
@@ -61,6 +61,6 @@ Ask what the student will do independently, what evidence they can inspect and w
 For example, storing the queue in [PostgreSQL](architecture/adr/ADR-004.md) lets students follow an attempt using tools they already encounter in the database lesson.
 Introducing a separate broker would add another service to operate and another tool to learn.
 
-Use the [constraints register](constraints/README.md) to check a proposal against course commitments and the [requirements index](README.md) to find the exact behavior and acceptance criteria.
+Use the [constraints register](constraints/README.md) to check a proposal against course commitments and the [functional requirements](functional-requirements/README.md) to find the exact behavior and acceptance criteria.
 The documents describe the intended first release.
 Classroom readiness and isolation still need implementation and testing.

@@ -27,7 +27,7 @@ A learner solves assigned exercises by [debugging the starter code](functional-r
 ### Exercise
 
 A Python problem that an instructor can [publish](functional-requirements/fr/FR-006.md) and reuse.
-In the [counting exercise](README.md#example-used-in-the-criteria), learners repair a program that counts submissions when it should count distinct learners.
+In the [counting exercise](example.md), learners repair a program that counts submissions when it should count distinct learners.
 
 ### Starter
 

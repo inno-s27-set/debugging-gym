@@ -16,13 +16,13 @@ A student must identify why the Gym marked an on-time submission as late and rep
 
 Status mirrors each record's frontmatter.
 
-| QR                     | Title                                     | Status   | Characteristic         | Sub-characteristic     |
-| ---------------------- | ----------------------------------------- | -------- | ---------------------- | ---------------------- |
-| [QR-001](qr/QR-001.md) | Exercise correctness                      | accepted | Functional suitability | Functional correctness |
-| [QR-002](qr/QR-002.md) | Verify submissions without network access | mixed    | Security               | Resistance             |
-| [QR-003](qr/QR-003.md) | Run the Gym on every student VM           | mixed    | Flexibility            | Installability         |
-| [QR-004](qr/QR-004.md) | Fit verification within VM memory         | accepted | Performance efficiency | Resource utilization   |
-| [QR-005](qr/QR-005.md) | Trace an incorrect verdict to a Gym rule  | accepted | Maintainability        | Analysability          |
+| QR                     | Title                                     | Status   | Characteristic         | Sub-characteristic     | Review question                                                                     |
+| ---------------------- | ----------------------------------------- | -------- | ---------------------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| [QR-001](qr/QR-001.md) | Exercise correctness                      | accepted | Functional suitability | Functional correctness | How does an author know that a supplied exercise works?                             |
+| [QR-002](qr/QR-002.md) | Verify submissions without network access | mixed    | Security               | Resistance             | Can both suites run with the shared runtime while external connections are blocked? |
+| [QR-003](qr/QR-003.md) | Run the Gym on every student VM           | mixed    | Flexibility            | Installability         | Can the whole class start and inspect individual instances?                         |
+| [QR-004](qr/QR-004.md) | Fit verification within VM memory         | accepted | Performance efficiency | Resource utilization   | Can verification run alongside the editor and Gym services on every VM profile?     |
+| [QR-005](qr/QR-005.md) | Trace an incorrect verdict to a Gym rule  | accepted | Maintainability        | Analysability          | Can a student locate and reproduce the cause of an incorrect lateness verdict?      |
 
 ## Inactive
 
