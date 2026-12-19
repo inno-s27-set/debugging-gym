@@ -36,7 +36,7 @@ Publishing a correction later [leaves the existing assignment unchanged](functio
 ## Investigate and repair a defect
 
 The learner signs in to VS Code and [opens the assignment](functional-requirements/fr/FR-004.md).
-Before [trusting the workspace](functional-requirements/fr/FR-038.md#behavior), they check who published the exercise and where its code will run.
+Before [trusting the workspace](functional-requirements/fr/FR-078.md#behavior), they check [who published the exercise and where its code will run](functional-requirements/fr/FR-038.md).
 Local tests run with the permissions of the [current operating system account](assumptions/asm/ASM-003.md).
 
 The learner [runs the visible tests](functional-requirements/fr/FR-035.md#behavior) to [reproduce the failure](functional-requirements/fr/FR-001.md).
