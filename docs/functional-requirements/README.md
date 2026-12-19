@@ -2,6 +2,7 @@
 
 Active requirements describe behavior in the current scope.
 Each record identifies accepted behavior and details still under review.
+See the [Gym glossary](../glossary.md) for terms used across requirements.
 
 ## Record template
 

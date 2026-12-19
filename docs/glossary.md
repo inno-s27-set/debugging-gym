@@ -1,0 +1,95 @@
+# Debugging Gym glossary
+
+This glossary covers Debugging Gym’s roles, the work people create and the actions they take in the application.
+Give each term its own section and link to the requirement that defines its behavior.
+Explain SET-specific terms in the [project context](context.md).
+
+## From exercise to assignment
+
+### Exercise
+
+A Python problem that a teacher can [publish](functional-requirements/fr/FR-006.md) and reuse.
+In the [counting exercise](README.md#example-used-in-the-criteria), students repair a program that counts submissions when it should count distinct students.
+
+### Starter
+
+The [code students download](functional-requirements/fr/FR-004.md#ac-01) to repair.
+
+### Reference solution
+
+The teacher’s working implementation of the exercise, used to [check both test suites](functional-requirements/fr/FR-027.md).
+
+### Validation
+
+During [validation](functional-requirements/fr/FR-027.md), the Gym checks that the starter fails as expected and the reference solution passes both test suites.
+
+### Published revision
+
+A [fixed version of an exercise](functional-requirements/fr/FR-007.md) created by a successful publication.
+It includes the instructions, starter, reference solution, tests and runtime identity.
+If the teacher adds a test and publishes revision 2, assignments using revision 1 keep their original tests.
+
+### Group
+
+A [set of students](functional-requirements/fr/FR-016.md) a teacher can assign work to.
+A student can belong to several groups.
+
+### Assignment
+
+A teacher’s [choice of one published revision for one group](functional-requirements/fr/FR-019.md), optionally with a deadline.
+Assigning the same revision of the counting exercise to two groups creates two assignments, each with its own history and results.
+
+### Working copy
+
+The [folder for a student’s assignment](functional-requirements/fr/FR-004.md) on the machine hosting the VS Code workspace.
+With Remote-SSH, the folder lives on the VM.
+It has its own Git repository, and reopening the assignment reuses the folder.
+A student in both groups in the example above gets a separate working copy for each assignment, even though the starter code is identical.
+
+## From local checks to results
+
+### Visible tests
+
+Tests included in the [working copy](#working-copy) so students can [run them locally](functional-requirements/fr/FR-002.md).
+
+### Hidden tests
+
+Tests the server uses to check solutions but omits from the [student download](functional-requirements/fr/FR-004.md#ac-01).
+
+### Verification
+
+During [verification](functional-requirements/fr/FR-003.md), the server checks the submitted code against the [visible tests](#visible-tests) and [hidden tests](#hidden-tests) from the assignment’s published revision.
+Editing a local test has no effect on those suites.
+
+### Submission
+
+A student’s request to send the [saved solution files](functional-requirements/fr/FR-005.md) for one assignment to the Gym.
+
+### Unconfirmed acceptance
+
+VS Code [cannot yet tell](functional-requirements/fr/FR-030.md) whether the server accepted a particular submission.
+For example, the connection may have dropped before VS Code received the attempt ID.
+
+### Attempt
+
+The [record the server creates](functional-requirements/fr/FR-009.md) when it accepts a submission.
+Each attempt has an ID, a saved copy of the submitted code, an acceptance time and a [verification status](functional-requirements/fr/FR-003.md#verification-status).
+A rejected request creates no attempt.
+An accepted submission that fails every test still counts as one attempt.
+
+### Acceptance time
+
+The instant the server accepts a submission.
+It determines [lateness](functional-requirements/fr/FR-014.md) and starts the [cooldown](#cooldown).
+An attempt accepted exactly at the deadline is on time even if verification finishes later.
+
+### Cooldown
+
+The [10-second wait](functional-requirements/fr/FR-013.md) after acceptance before the same student can submit to the same assignment again.
+If verification is still pending after those 10 seconds, the student must also wait for it to finish.
+
+### Retry
+
+An [automatic repeat of verification](functional-requirements/fr/FR-024.md) after an eligible infrastructure failure.
+The retry keeps the original attempt ID and acceptance time.
+If the student submits a correction and the server accepts it, that creates a new attempt.

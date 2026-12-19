@@ -1,5 +1,6 @@
 # Debugging Gym
 
+See the [glossary](glossary.md) for how exercises, assignments and attempts fit together.
 Start with the [project context](context.md) for the teaching goals and the [constraints register](constraints/README.md) for the limits that shape the design.
 
 The Gym is an educational product.
@@ -188,7 +189,11 @@ Students can also return later to see the result.
 After reconnecting or reopening the assignment following a VS Code restart, the extension automatically checks previously pending attempts by ID without resubmitting.
 If VS Code knows it sent no request because the Gym was unreachable, it asks the student to submit after reconnecting and queues nothing locally.
 If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-030.md#ac-03), it checks whether that specific submission was accepted, even after a restart.
-Only confirmed nonacceptance prompts the student to submit again.
+If acceptance remains uncertain, VS Code [repeats the lookup at intervals](functional-requirements/fr/FR-030.md#ac-09) while the assignment is open with authenticated access.
+The student can still [submit a new solution](functional-requirements/fr/FR-030.md#ac-10) after a warning that the earlier submission may count.
+If the student has unsaved solution edits, the warning appears in the save confirmation dialog.
+VS Code shows [each unconfirmed submission separately](functional-requirements/fr/FR-030.md#ac-11) with its submission time.
+If the server confirms nonacceptance, VS Code offers **Submit again** unless it has [already accepted a newer submission](functional-requirements/fr/FR-030.md#ac-12) for that student and assignment.
 Students checking an assigned repair locally run only the visible tests.
 [Run visible tests](functional-requirements/fr/FR-004.md#behavior) automatically saves modified solution files and visible test files for the current assignment before starting the check.
 The Gym extension shows the command and [full local test output by default](functional-requirements/fr/FR-001.md#behavior) in the VS Code integrated terminal only.
