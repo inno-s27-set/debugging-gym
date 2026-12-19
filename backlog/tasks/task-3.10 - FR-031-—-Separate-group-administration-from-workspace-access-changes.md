@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:35:28Z'
-updated_date: '2026-12-19T21:41:16Z'
+updated_date: '2026-12-19T21:42:44Z'
 labels:
   - docs
 dependencies: []
@@ -60,6 +60,8 @@ Separate code administration, membership decisions and workspace effects. Check 
 
 <!-- SECTION:NOTES:BEGIN -->
 Original FR-031 criteria grouped by destination in new order. FR-031 receives 1. FR-053 receives 2, 3, 4. FR-054 receives 5, 6, 7, 8, 9. Kept code replacement separate from per-account rejoin blocks. FR-054 covers confirmed changes to workspace access because local work survives membership loss.
+
+Review aligned the FR-045 and FR-050 frontmatter with their workspace and membership links.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
