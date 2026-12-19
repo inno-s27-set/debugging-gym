@@ -25,8 +25,6 @@ successor:
 
 # FR-NNN · <Title>
 
-- **Moved here** — <Predecessor FR and criterion numbers, when a split created this record>
-
 ## Source and rationale
 
 <Where this came from and why it is needed>
@@ -69,8 +67,6 @@ successor:
   The record body explains why it was replaced, and the record moves to the Inactive index below.
 - **Source and rationale** is a body section before Behavior.
   It says where the requirement came from (a lab workflow, an interview decision, a linked record) and why it is needed.
-- `Moved here` and `Moved to successor FRs` lines stay in the body under the title.
-  They map the predecessor FR and criterion numbers when a split creates a record or moves criteria into it.
 - **Behavior**, **Open issues** and **Out of scope** are separate top-level sections.
   Behavior states observable behavior only; unresolved decisions and values go under Open issues, and non-goals or rules owned elsewhere go under Out of scope.
   Additional subsections inside Behavior are welcome, but Open issues and Out of scope must not be folded into it.
@@ -93,9 +89,9 @@ successor:
   If a change would be invisible to every actor, it is mechanism, not behavior.
 - **Cross-links target headings, not criterion anchors.**
   Link to the requirement plus a heading anchor (for example `FR-021.md#behavior` or a named subsection slug), not to an individual `#ac-NN` anchor that renumbering breaks.
-- **Stable criterion numbers.**
-  Acceptance-criterion numbers are unique within a record.
-  When criteria move in a split, the predecessor keeps its retained numbers and the receiving record renumbers its own criteria from `AC-01`, with the `Moved` line under the title recording the mapping.
+- **Criterion numbering.**
+  Number acceptance criteria consecutively from `AC-01` within each record.
+  After a split, renumber each affected record independently and leave the mapping to earlier numbers in Git history.
 
 Existing records keep their established structure; new and substantially edited records follow this template.
 Header fields live in frontmatter, not in a bold header list in the body.
@@ -107,7 +103,7 @@ Renaming a field or a status in an existing record must not change its normative
 - [ ] Size reviewed against the splitting triggers; one assertion per acceptance criterion.
 - [ ] Duplicated rules linked, not restated; mechanisms deferred to ADRs.
 - [ ] Cross-links target FR plus heading; Source and rationale, Behavior, Open issues and Out of scope kept separate.
-- [ ] Criterion IDs unique, with split mappings recorded in the `Moved` lines, and the index below plus the [review table](../README.md) updated so every link resolves and the index Status and Priority columns match the frontmatter.
+- [ ] Criteria numbered consecutively from `AC-01` and the index below plus the [review table](../README.md) updated so every link resolves and the index Status and Priority columns match the frontmatter.
 
 ## Active
 
