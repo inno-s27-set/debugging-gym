@@ -73,6 +73,13 @@ successor:
 
 ## Hygiene rules
 
+- **Choose the owner before adding a criterion.**
+  Create a requirement when the change introduces a new user goal, a trigger that can occur independently, a separate recovery policy or behavior shared by several workflows.
+  Link other workflows to the owner of a shared rule.
+  For example, [refreshing assignments](fr/FR-045.md#behavior) can happen on window focus without opening an assignment, and both submission checks and publication validation rely on [one scheduler](fr/FR-021.md#behavior).
+  Keep an edge case in the existing requirement when it changes only the circumstances of the same outcome.
+  For example, a second folder name collision still tests whether [opening an assignment](fr/FR-004.md#behavior) preserves unrelated files.
+
 - **Size.**
   Review a record for splitting when it has more than roughly 10 acceptance criteria, more than 2 actors or more than 2 components.
   Actors are the roles that initiate or observe the behavior; components are the entries in the frontmatter `components` list.
