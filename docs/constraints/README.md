@@ -12,7 +12,7 @@ Status mirrors each record's frontmatter.
 | CON                       | Title                                                        | Status      |
 | ------------------------- | ------------------------------------------------------------ | ----------- |
 | [CON-001](con/CON-001.md) | Complete required work without an AI agent                   | accepted    |
-| [CON-002](con/CON-002.md) | Run an independent instance for each learner                 | accepted    |
+| [CON-002](con/CON-002.md) | Run an independent instance for each student                 | accepted    |
 | [CON-003](con/CON-003.md) | Account for VM administrator access                          | environment |
 | [CON-004](con/CON-004.md) | Use the course-provided Python runtime                       | accepted    |
 | [CON-005](con/CON-005.md) | Build the checked-out revision on the VM                     | accepted    |
@@ -71,7 +71,7 @@ Record an uncertain claim that needs evidence in the [assumptions register](../a
 - Explain a chosen solution and its tradeoffs in an [architecture decision](../architecture/README.md).
 
 For example, [CON-018](con/CON-018.md) imposes one memory budget across exercises.
-What students see when a check exceeds it belongs in a functional requirement.
+What learners see when a check exceeds it belongs in a functional requirement.
 
 Give each constraint a stable `CON-NNN` ID, create `con/CON-NNN.md` from the template above and link it in the Active table.
 Record its scope, source and design consequence in the body.

@@ -6,25 +6,32 @@ Explain SET-specific terms in the [project context](context.md).
 
 ## Roles
 
+A student is a person enrolled in SET.
+Each student can try all three Gym roles on their [own instance](context.md#who-operates-the-system).
+
+### Administrator
+
+An administrator [manages accounts through the CLI](functional-requirements/fr/FR-017.md).
+
 ### Instructor
 
-An instructor [assigns exercises](functional-requirements/fr/FR-019.md) to groups of students.
+An instructor [assigns exercises](functional-requirements/fr/FR-019.md) to groups of learners.
 Instructors can also [publish exercises](functional-requirements/fr/FR-006.md) and [review submissions](functional-requirements/fr/FR-029.md).
 
-### Student
+### Learner
 
-A student solves assigned exercises by [debugging the starter code](functional-requirements/fr/FR-004.md) and [submitting a repair](functional-requirements/fr/FR-005.md).
+A learner solves assigned exercises by [debugging the starter code](functional-requirements/fr/FR-004.md) and [submitting a repair](functional-requirements/fr/FR-005.md).
 
 ## From exercise to assignment
 
 ### Exercise
 
 A Python problem that an instructor can [publish](functional-requirements/fr/FR-006.md) and reuse.
-In the [counting exercise](README.md#example-used-in-the-criteria), students repair a program that counts submissions when it should count distinct students.
+In the [counting exercise](README.md#example-used-in-the-criteria), learners repair a program that counts submissions when it should count distinct learners.
 
 ### Starter
 
-The [code students download](functional-requirements/fr/FR-004.md#ac-01) to repair.
+The [code learners download](functional-requirements/fr/FR-004.md#ac-01) to repair.
 
 ### Reference solution
 
@@ -42,8 +49,8 @@ If the instructor adds a test and publishes revision 2, assignments using revisi
 
 ### Group
 
-A [set of students](functional-requirements/fr/FR-016.md) an instructor can assign work to.
-A student can belong to several groups.
+A [set of learners](functional-requirements/fr/FR-016.md) an instructor can assign work to.
+A learner can belong to several groups.
 
 ### Assignment
 
@@ -52,20 +59,20 @@ Assigning the same revision of the counting exercise to two groups creates two a
 
 ### Working copy
 
-The [folder for a student’s assignment](functional-requirements/fr/FR-004.md) on the machine hosting the VS Code workspace.
+The [folder for a learner’s assignment](functional-requirements/fr/FR-004.md) on the machine hosting the VS Code workspace.
 With Remote-SSH, the folder lives on the VM.
 It has its own Git repository, and reopening the assignment reuses the folder.
-A student in both groups in the example above gets a separate working copy for each assignment, even though the starter code is identical.
+A learner in both groups in the example above gets a separate working copy for each assignment, even though the starter code is identical.
 
 ## From local checks to results
 
 ### Visible tests
 
-Tests included in the [working copy](#working-copy) so students can [run them locally](functional-requirements/fr/FR-002.md).
+Tests included in the [working copy](#working-copy) so learners can [run them locally](functional-requirements/fr/FR-002.md).
 
 ### Hidden tests
 
-Tests the server uses to check solutions but omits from the [student download](functional-requirements/fr/FR-004.md#ac-01).
+Tests the server uses to check solutions but omits from the [learner download](functional-requirements/fr/FR-004.md#ac-01).
 
 ### Verification
 
@@ -74,7 +81,7 @@ Editing a local test has no effect on those suites.
 
 ### Submission
 
-A student’s request to send the [saved solution files](functional-requirements/fr/FR-005.md) for one assignment to the Gym.
+A learner’s request to send the [saved solution files](functional-requirements/fr/FR-005.md) for one assignment to the Gym.
 
 ### Unconfirmed acceptance
 
@@ -96,11 +103,11 @@ An attempt accepted exactly at the deadline is on time even if verification fini
 
 ### Cooldown
 
-The [10-second wait](functional-requirements/fr/FR-013.md) after acceptance before the same student can submit to the same assignment again.
-If verification is still pending after those 10 seconds, the student must also wait for it to finish.
+The [10-second wait](functional-requirements/fr/FR-013.md) after acceptance before the same learner can submit to the same assignment again.
+If verification is still pending after those 10 seconds, the learner must also wait for it to finish.
 
 ### Retry
 
 An [automatic repeat of verification](functional-requirements/fr/FR-024.md) after an eligible infrastructure failure.
 The retry keeps the original attempt ID and acceptance time.
-If the student submits a correction and the server accepts it, that creates a new attempt.
+If the learner submits a correction and the server accepts it, that creates a new attempt.

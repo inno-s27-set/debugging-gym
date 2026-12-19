@@ -128,7 +128,7 @@ Status and priority mirror each record's frontmatter.
 | [FR-011](fr/FR-011.md) | Prepare a multi-file Python exercise                                 | accepted | must     | VS Code workspace extension, local validator, publication service, verification worker |
 | [FR-012](fr/FR-012.md) | Limit solution uploads                                               | accepted | must     | VS Code workspace extension, Gym API                                                   |
 | [FR-013](fr/FR-013.md) | Allow repeated submissions with a cooldown                           | accepted | should   | Gym API, VS Code workspace extension                                                   |
-| [FR-014](fr/FR-014.md) | Make deadlines optional and accept late submissions                  | accepted | should   | Gym API, student and instructor views                                                  |
+| [FR-014](fr/FR-014.md) | Make deadlines optional and accept late submissions                  | accepted | should   | Gym API, learner and instructor views                                                  |
 | [FR-015](fr/FR-015.md) | Export assignment results as CSV                                     | accepted | should   | Gym API, instructor web interface                                                      |
 | [FR-016](fr/FR-016.md) | Register and join a group without email                              | accepted | must     | Gym API, web application, administrator CLI                                            |
 | [FR-017](fr/FR-017.md) | Administer accounts through the CLI                                  | accepted | should   | Administrator CLI, account management use cases                                        |

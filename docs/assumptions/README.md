@@ -10,7 +10,7 @@ Status mirrors each record's frontmatter.
 | ID                        | Assumption                                                      | Status     |
 | ------------------------- | --------------------------------------------------------------- | ---------- |
 | [ASM-001](asm/ASM-001.md) | One memory limit works across supported VM profiles             | unverified |
-| [ASM-002](asm/ASM-002.md) | Each VM can store a learner’s submission history for the course | unverified |
+| [ASM-002](asm/ASM-002.md) | Each VM can store a student’s submission history for the course | unverified |
 | [ASM-003](asm/ASM-003.md) | Instructors publish exercises free of malicious code            | unverified |
 
 ## Inactive
