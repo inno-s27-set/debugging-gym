@@ -20,7 +20,7 @@ Instructors can also [publish exercises](functional-requirements/fr/FR-006.md) a
 
 ### Learner
 
-A learner solves assigned exercises by [debugging the starter code](functional-requirements/fr/FR-004.md) and [submitting a repair](functional-requirements/fr/FR-005.md).
+A learner solves assigned exercises by [debugging the starter code](functional-requirements/fr/FR-037.md#behavior) and [submitting a repair](functional-requirements/fr/FR-005.md).
 
 ## From exercise to assignment
 
@@ -31,7 +31,7 @@ In the [counting exercise](example.md), learners repair a program that counts su
 
 ### Starter
 
-The [code learners download](functional-requirements/fr/FR-004.md#ac-01) to repair.
+The [code learners download](functional-requirements/fr/FR-004.md#behavior) to repair.
 
 ### Reference solution
 
@@ -72,7 +72,7 @@ Tests included in the [working copy](#working-copy) so learners can [run them lo
 
 ### Hidden tests
 
-Tests the server uses to check solutions but omits from the [learner download](functional-requirements/fr/FR-004.md#ac-01).
+Tests the server uses to check solutions but omits from the [learner download](functional-requirements/fr/FR-004.md#behavior).
 
 ### Verification
 
