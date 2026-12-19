@@ -34,6 +34,9 @@ The Gym itself uses services such as PostgreSQL.
 Each learner runs a complete, independent Gym on a course VM.
 The same person can administer accounts from the CLI, publish an exercise as a teacher, assign it through the web app, then sign in as a student to reproduce and submit a repair.
 The application enforces each role’s permissions.
+In SET, an **instructor** is a university staff member responsible for teaching the course.
+A **teacher** is a Gym account role that a learner can use on their own instance.
+The [trust placed in course instructors](assumptions/asm/ASM-003.md) depends on knowing where an exercise came from.
 The learner also controls the VM and can inspect its database and files.
 
 That control makes experiments possible.

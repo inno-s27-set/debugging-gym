@@ -22,6 +22,12 @@ SET assessment happens separately.
 The VM owner can inspect files and change local records.
 Hidden tests are withheld from the student role through the application, but the VM owner can inspect them.
 
+Local test discovery, execution and debugging run with the student’s permissions on the laptop or VM.
+This depends on the [assumption that instructors publish exercises free of malicious code](assumptions/asm/ASM-003.md).
+
+Before the first open, Gym [identifies the publishing account and execution host](functional-requirements/fr/FR-004.md#ac-41).
+Students can [inspect the files in Restricted Mode](functional-requirements/fr/FR-004.md#ac-42) before trusting the workspace.
+
 The application starts empty by default.
 The first deployment of each lab loads its required records in one database transaction.
 After rollback, rerunning `./lab deploy` retries initialization.
@@ -36,6 +42,10 @@ Recover a lost password through the [administrator CLI](functional-requirements/
 
 Each assignment targets one group and uses one immutable revision of a Python exercise.
 Teachers can reuse the revision in separate assignments for other groups.
+VS Code opens each assignment in [a separate window](functional-requirements/fr/FR-004.md#ac-17) and focuses the existing window when the student reopens that working copy.
+If a student [combines assignments in one workspace](functional-requirements/fr/FR-004.md#ac-19), the Gym sidebar explains why testing and submission are disabled there and offers to open an assignment separately.
+Before switching windows, the student can [save the selected assignment’s solution and visible test edits or cancel](functional-requirements/fr/FR-004.md#ac-21).
+If the two windows have [conflicting unsaved edits](functional-requirements/fr/FR-004.md#ac-24), Gym pauses before saving and waits for the student to resolve the conflict and retry.
 If the intended exercise folder contains unrelated files, VS Code creates a separate folder alongside it and shows the student its path.
 On first download, [VS Code creates a starter commit](functional-requirements/fr/FR-004.md#behavior) so the student can compare edits with the original files.
 If Git is unavailable or the commit fails, setup pauses and the student can retry.
@@ -144,7 +154,7 @@ The contract applies to every exercise.
 
 ## Submission verification
 
-Downloaded exercises [enable Python auto-save](functional-requirements/fr/FR-004.md#behavior) after one second of inactivity.
+By default, downloaded exercises [enable Python auto-save](functional-requirements/fr/FR-004.md#behavior) after one second of inactivity.
 When solution edits are still unsaved at submission, VS Code offers [Save and submit or Cancel](functional-requirements/fr/FR-005.md#ac-03).
 A [submission](functional-requirements/fr/FR-012.md) contains 1–100 eligible Python files under `src/`, up to 256 KiB each and 1 MiB combined.
 The server [retains every accepted submission](functional-requirements/fr/FR-003.md#ac-36) with its attempt ID so an earlier result can be traced to the exact files submitted.
@@ -195,8 +205,23 @@ If the student has unsaved solution edits, the warning appears in the save confi
 VS Code shows [each unconfirmed submission separately](functional-requirements/fr/FR-030.md#ac-11) with its submission time.
 If the server confirms nonacceptance, VS Code offers **Submit again** unless it has [already accepted a newer submission](functional-requirements/fr/FR-030.md#ac-12) for that student and assignment.
 Students checking an assigned repair locally run only the visible tests.
+Students can [debug one discovered visible test or the full suite](functional-requirements/fr/FR-004.md#ac-38) with the same setup and automatic saves as a local run.
+Instructors can [customize the default workspace settings and launch configurations](functional-requirements/fr/FR-006.md#ac-25) for each exercise.
+[Students’ local changes](functional-requirements/fr/FR-004.md#ac-43) survive reopening and stay out of server verification.
+Each exercise includes a [launch configuration and instructions](functional-requirements/fr/FR-004.md#ac-37) for debugging visible tests through VS Code’s **Run and Debug** view.
+If Python environment setup fails, the extension [offers to retry in the existing folder](functional-requirements/fr/FR-011.md#ac-09).
+[Running visible tests through Gym](functional-requirements/fr/FR-004.md#ac-26) requires successful setup, but [submission](functional-requirements/fr/FR-005.md#ac-10) can proceed independently.
 [Run visible tests](functional-requirements/fr/FR-004.md#behavior) automatically saves modified solution files and visible test files for the current assignment before starting the check.
+If saving fails, Gym explains each failure and offers [Retry saves and run tests](functional-requirements/fr/FR-004.md#ac-27), including edits made since the previous attempt.
 The Gym extension shows the command and [full local test output by default](functional-requirements/fr/FR-001.md#behavior) in the VS Code integrated terminal only.
+Choosing [Run visible tests again](functional-requirements/fr/FR-004.md#ac-29) during a run focuses its terminal.
+[Stop tests](functional-requirements/fr/FR-004.md#ac-30) ends the run and leaves its partial output visible with a stopped indicator.
+Gym [reuses the assignment’s terminal](functional-requirements/fr/FR-004.md#ac-31) and separates each run from the previous output.
+If the student closes it after a run, the next run starts in a [fresh terminal](functional-requirements/fr/FR-004.md#ac-32).
+If a [manual command is still running](functional-requirements/fr/FR-004.md#ac-33), Gym focuses the terminal and leaves the command alone.
+The student can request a new run after the command finishes.
+If Gym [cannot tell whether the terminal is idle](functional-requirements/fr/FR-004.md#ac-35), it offers to open a fresh terminal.
+If the uncertainty persists, Gym [shows the command for manual execution](functional-requirements/fr/FR-004.md#ac-36).
 A [local check passes](functional-requirements/fr/FR-002.md#behavior) only when all expected visible tests and any additional tests discovered in the visible suite run and pass.
 The worker runs both visible and hidden tests.
 A submission passes only if both suites pass.
