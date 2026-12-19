@@ -35,7 +35,13 @@ Recover a lost password through the [administrator CLI](functional-requirements/
 
 Each assignment targets one group and uses one immutable revision of a Python exercise.
 Teachers can reuse the revision in separate assignments for other groups.
-A student opens it, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
+If the intended exercise folder contains unrelated files, VS Code creates a separate folder alongside it and shows the student its path.
+On first download, [VS Code creates a starter commit](functional-requirements/fr/FR-004.md#behavior) so the student can compare edits with the original files.
+If Git is unavailable or the commit fails, setup pauses and the student can retry.
+If the working folder later goes missing, the student can locate the existing folder or download a fresh copy of the assigned starter.
+VS Code rejects folders linked to other assignments, even when the exercise revision matches.
+If VS Code cannot identify a folder’s assignment, it leaves the folder untouched and offers both recovery options again.
+A student opens the exercise, reproduces the reported problem, investigates its cause, checks a repair and submits a solution for the teacher to review.
 [Python exercises](functional-requirements/fr/FR-011.md#ac-07) can ask learners to repair a function, trace state across method calls, handle an exception or fix how a program reads and writes files.
 Teachers create exercises from a template, edit the files, validate the exercise and publish it through the Gym extension for VS Code.
 Before publication, the server checks that the dependency files match the course runtime and that the runtime is available and applies the [validation gate](functional-requirements/fr/FR-027.md) in the offline verification environment.
@@ -137,7 +143,8 @@ The contract applies to every exercise.
 
 ## Submission verification
 
-When solution edits are unsaved, VS Code offers [Save and submit or Cancel](functional-requirements/fr/FR-005.md#ac-03).
+Downloaded exercises [enable Python auto-save](functional-requirements/fr/FR-004.md#behavior) after one second of inactivity.
+When solution edits are still unsaved at submission, VS Code offers [Save and submit or Cancel](functional-requirements/fr/FR-005.md#ac-03).
 A [submission](functional-requirements/fr/FR-012.md) contains 1–100 eligible Python files under `src/`, up to 256 KiB each and 1 MiB combined.
 The server [retains every accepted submission](functional-requirements/fr/FR-003.md#ac-36) with its attempt ID so an earlier result can be traced to the exact files submitted.
 [Storage grows](architecture/adr/ADR-004.md#submission-storage) with enrollment, assignments and attempts.
@@ -178,19 +185,24 @@ If the runner exits for an unknown reason before the limit [without a usable rep
 An open [attempt view](functional-requirements/fr/FR-003.md#ac-40) refreshes automatically until verification finishes.
 Students can also return later to see the result.
 [VS Code](functional-requirements/fr/FR-030.md) links to the result in a brief notification when the student is editing another file.
-After reconnecting, it checks the original attempt ID automatically without resubmitting.
-If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-030.md#ac-03), it checks whether that specific submission was accepted.
+After reconnecting or reopening the assignment following a VS Code restart, the extension automatically checks previously pending attempts by ID without resubmitting.
+If VS Code knows it sent no request because the Gym was unreachable, it asks the student to submit after reconnecting and queues nothing locally.
+If the response was lost [before VS Code received an ID](functional-requirements/fr/FR-030.md#ac-03), it checks whether that specific submission was accepted, even after a restart.
 Only confirmed nonacceptance prompts the student to submit again.
 Students checking an assigned repair locally run only the visible tests.
-The Gym extension shows the command and full local test output exclusively in the VS Code integrated terminal.
+[Run visible tests](functional-requirements/fr/FR-004.md#behavior) automatically saves modified solution files and visible test files for the current assignment before starting the check.
+The Gym extension shows the command and [full local test output by default](functional-requirements/fr/FR-001.md#behavior) in the VS Code integrated terminal only.
+A [local check passes](functional-requirements/fr/FR-002.md#behavior) only when all expected visible tests and any additional tests discovered in the visible suite run and pass.
 The worker runs both visible and hidden tests.
 A submission passes only if both suites pass.
 
 Students see pass counts and each failed hidden test’s confirmed label and [failure category](functional-requirements/fr/FR-022.md#ac-03), either “Assertion failed” or “Unexpected exception”.
 A [skipped test](functional-requirements/fr/FR-022.md#ac-04) stays in the total and prevents a pass.
 Students see “Skipped” without the reason.
-Before publication, the Gym [flags possible leaks and requires teacher review](functional-requirements/fr/FR-026.md#ac-01) of all labels.
+Before publication, the extension [reminds teachers to check all hidden-test labels](functional-requirements/fr/FR-026.md#behavior) for inputs, expected answers and solution hints.
+Teachers must confirm their review before publishing.
 The server withholds hidden inputs, expected and actual values, test code and raw diagnostics.
+The Gym [discards raw submission output and runtime test names](functional-requirements/fr/FR-022.md#submission-output) even for operator diagnostics.
 
 ## Local exercise creation
 
@@ -215,6 +227,9 @@ A removed account can rejoin only with the group teacher’s explicit permission
 Students and teachers [confirm a temporary pairing code from VS Code](functional-requirements/fr/FR-018.md#ac-01) in the browser.
 If the browser does not open, VS Code [shows a link](functional-requirements/fr/FR-018.md#ac-07).
 After [five minutes](functional-requirements/fr/FR-018.md#ac-03), the user can request a replacement for an expired code.
+[Cancelling or declining](functional-requirements/fr/FR-018.md#ac-02) immediately invalidates the pending code and link.
+[Only the initiating installation](functional-requirements/fr/FR-018.md#ac-08) can use the approval, and only once.
+The extension [checks for approval through outbound requests](functional-requirements/fr/FR-018.md#ac-09), including on Remote-SSH.
 Multiple installations can stay signed in.
 Users can [list and revoke individual extension sessions](functional-requirements/fr/FR-018.md#ac-05) in the web application.
 [Signing out in VS Code](functional-requirements/fr/FR-018.md#ac-04) ends only that session.

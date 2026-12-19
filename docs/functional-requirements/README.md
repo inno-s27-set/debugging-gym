@@ -114,8 +114,8 @@ Status and priority mirror each record's frontmatter.
 
 | FR                     | Title                                                                | Status   | Priority | Components                                                                             |
 | ---------------------- | -------------------------------------------------------------------- | -------- | -------- | -------------------------------------------------------------------------------------- |
-| [FR-001](fr/FR-001.md) | Reproduce a defect                                                   | proposed | should   | Local workspace                                                                        |
-| [FR-002](fr/FR-002.md) | Check a repair                                                       | proposed | should   | Local workspace                                                                        |
+| [FR-001](fr/FR-001.md) | Reproduce a defect                                                   | accepted | should   | Local workspace                                                                        |
+| [FR-002](fr/FR-002.md) | Check a repair                                                       | accepted | should   | Local workspace                                                                        |
 | [FR-003](fr/FR-003.md) | Verify a submission in the background                                | accepted | must     | Web application, VS Code extension, verification worker                                |
 | [FR-004](fr/FR-004.md) | Open an assignment in VS Code                                        | mixed    | must     | Gym API, VS Code workspace extension                                                   |
 | [FR-005](fr/FR-005.md) | Submit saved files from VS Code                                      | accepted | must     | VS Code workspace extension, Gym API                                                   |
@@ -131,11 +131,11 @@ Status and priority mirror each record's frontmatter.
 | [FR-015](fr/FR-015.md) | Export assignment results as CSV                                     | accepted | should   | Gym API, teacher web interface                                                         |
 | [FR-016](fr/FR-016.md) | Register and join a group without email                              | accepted | must     | Gym API, web application, administrator CLI                                            |
 | [FR-017](fr/FR-017.md) | Administer accounts through the CLI                                  | accepted | should   | Administrator CLI, account management use cases                                        |
-| [FR-018](fr/FR-018.md) | Sign in to VS Code through the browser                               | mixed    | must     | VS Code extension, Gym web application, Gym API                                        |
+| [FR-018](fr/FR-018.md) | Sign in to VS Code through the browser                               | accepted | must     | VS Code extension, Gym web application, Gym API                                        |
 | [FR-019](fr/FR-019.md) | Create an assignment for one group                                   | accepted | must     | Gym API, teacher web interface                                                         |
 | [FR-020](fr/FR-020.md) | Initialize lab data on first deployment                              | accepted | must     | Local Gym instance, deployment script, administrator CLI                               |
 | [FR-021](fr/FR-021.md) | Schedule verification work on one VM                                 | accepted | must     | Gym API, verification worker                                                           |
-| [FR-022](fr/FR-022.md) | Give hidden-test feedback without disclosing details                 | mixed    | must     | Web application, VS Code extension, verification worker                                |
+| [FR-022](fr/FR-022.md) | Give hidden-test feedback without disclosing details                 | accepted | must     | Web application, VS Code extension, verification worker                                |
 | [FR-023](fr/FR-023.md) | End a check that exceeds a resource limit                            | accepted | must     | Web application, VS Code extension, verification worker                                |
 | [FR-024](fr/FR-024.md) | Retry an infrastructure failure once and ignore duplicate deliveries | accepted | should   | Web application, VS Code extension, verification worker                                |
 | [FR-025](fr/FR-025.md) | Report a verification error with a reference ID                      | accepted | should   | Web application, VS Code extension, verification worker                                |
