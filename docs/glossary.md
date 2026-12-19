@@ -91,7 +91,7 @@ For example, the connection may have dropped before VS Code received the attempt
 ### Attempt
 
 The [record the server creates](functional-requirements/fr/FR-009.md) when it accepts a submission.
-Each attempt has an ID, a saved copy of the submitted code, an acceptance time and a [verification status](functional-requirements/fr/FR-003.md#verification-status).
+Each attempt has an ID, a saved copy of the submitted code, an acceptance time and a [verification status](functional-requirements/fr/FR-057.md#behavior).
 A rejected request creates no attempt.
 An accepted submission that fails every test still counts as one attempt.
 
