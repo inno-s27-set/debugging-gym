@@ -31,6 +31,15 @@ Status mirrors each record's frontmatter.
 
 ## Record template
 
+Describe one concrete situation in the scenario table.
+State what an observer can see in the response and how they decide whether it passes in the response measure.
+Readers should be able to make that decision from the table alone.
+
+Use QRT-01 to show how to reproduce the scenario.
+Keep fixtures, controls, measurements to record and expected results for specific examples in the checks.
+Give independently repeatable checks their own QRT numbers and preserve existing numbers when adding checks.
+Link to the functional requirement that defines the underlying rule.
+
 Copy this skeleton for a new quality requirement.
 Header fields live in YAML frontmatter before the title, in this order:
 
