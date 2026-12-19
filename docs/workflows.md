@@ -55,7 +55,9 @@ A [new submission](functional-requirements/fr/FR-013.md) creates a separate atte
 
 ## Review learner work
 
-The assigning instructor [opens the files behind an attempt](functional-requirements/fr/FR-029.md) to see which change produced the result.
+The assigning instructor can [filter the assignment history by learner](functional-requirements/fr/FR-084.md#behavior) to follow successive repairs.
+In the Gym web application, the instructor [opens an attempt and selects a file](functional-requirements/fr/FR-029.md#behavior) to see the code that produced the result.
+The instructor can switch to a read-only diff to see what changed from the starter assigned to that group.
 To review the whole group, the instructor [exports the assignment’s attempts as CSV](functional-requirements/fr/FR-015.md).
 The export covers only that Gym instance.
 
