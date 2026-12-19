@@ -61,7 +61,7 @@ The export covers only that Gym instance.
 
 ## Create an exercise independently
 
-A student can also [create and validate an exercise locally](functional-requirements/fr/FR-010.md) without a Gym account or assignment.
+A student can also [create an exercise](functional-requirements/fr/FR-010.md), [check structure](functional-requirements/fr/FR-074.md) and [run validation locally](functional-requirements/fr/FR-075.md) without a Gym account or assignment.
 They can work from the template manually or with a coding agent and use the local validator to check their work.
 Local checks create no submission history.
 To share the exercise through the Gym, an instructor [publishes it](#author-and-publish-an-exercise).
