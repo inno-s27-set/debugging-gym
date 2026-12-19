@@ -16,7 +16,7 @@ Status mirrors each record's frontmatter.
 | [CON-003](con/CON-003.md) | Account for VM administrator access                          | environment |
 | [CON-004](con/CON-004.md) | Use the course-provided Python runtime                       | accepted    |
 | [CON-005](con/CON-005.md) | Build the checked-out revision on the VM                     | accepted    |
-| [CON-006](con/CON-006.md) | Bundle fixed service images                                  | accepted    |
+| [CON-006](con/CON-006.md) | Use preloaded service images                                 | accepted    |
 | [CON-007](con/CON-007.md) | Share VM resources across services and tools                 | environment |
 | [CON-008](con/CON-008.md) | Use separate transactions for lab data and optional examples | accepted    |
 | [CON-009](con/CON-009.md) | Run each submission in a fresh offline container             | accepted    |
