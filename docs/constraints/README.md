@@ -19,9 +19,14 @@ Status mirrors each record's frontmatter.
 | [CON-006](con/CON-006.md) | Use preloaded service images                                 | accepted    |
 | [CON-007](con/CON-007.md) | Share VM resources across services and tools                 | environment |
 | [CON-008](con/CON-008.md) | Use separate transactions for lab data and optional examples | accepted    |
-| [CON-009](con/CON-009.md) | Run each submission in a fresh offline container             | accepted    |
-| [CON-011](con/CON-011.md) | Limit both submission suites to 10 seconds total             | accepted    |
+| [CON-009](con/CON-009.md) | Use a fresh offline container for each server run            | accepted    |
+| [CON-011](con/CON-011.md) | Limit both suites to 10 seconds per server run               | accepted    |
 | [CON-018](con/CON-018.md) | Apply one memory limit to all exercises                      | accepted    |
+| [CON-026](con/CON-026.md) | Apply one CPU limit to all exercises                         | accepted    |
+| [CON-027](con/CON-027.md) | Limit processes and threads in every server run              | accepted    |
+| [CON-028](con/CON-028.md) | Limit writable storage for each server run                   | accepted    |
+| [CON-029](con/CON-029.md) | Limit files and directories per server run                   | accepted    |
+| [CON-030](con/CON-030.md) | Restrict access to host resources during server runs         | accepted    |
 
 ## Inactive
 
